@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import styles from './Navigation.module.css'
@@ -16,6 +16,27 @@ export default function Navigation() {
     const closeMenu = () => {
       setIsOpen(false)
     }
+// Accessibility, focus on burger button after Escape Touch when navigate with keyboard
+    const menuButtonRef = useRef(null);
+
+    useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
 
  return (
    <nav className={styles.nav}>
@@ -27,7 +48,10 @@ export default function Navigation() {
         {/* Bouton burger pour mobile */}
         <button 
           className={styles.burger}
+          ref={menuButtonRef}
           onClick={toggleMenu}
+          aria-expanded={isOpen}
+          aria-controls="navigation-menu"
           aria-label="Menu"
         >
           <span className={isOpen ? styles.burgerOpen : ''}></span>
