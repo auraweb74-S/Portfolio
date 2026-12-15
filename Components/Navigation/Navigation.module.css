@@ -1,129 +1,154 @@
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
 .nav {
-  background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem 2rem;
+  position: relative;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  min-height: 4.65rem;
+  gap: clamp(2rem, 7vw, 8rem);
 }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #667eea;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.15rem;
+  white-space: nowrap;
   text-decoration: none;
-  z-index: 101;
 }
 
 .menu {
   display: flex;
-  gap: 2rem;
-  list-style: none;
+  align-items: center;
+  gap: clamp(1.05rem, 2.7vw, 2.6rem);
   margin: 0;
   padding: 0;
+  list-style: none;
+  flex: 1;
 }
-
 
 .link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
-  color: #333;
-  font-weight: 500;
-  transition: color 0.3s ease;
+  transition: color 160ms ease, background-color 160ms ease;
 }
 
-.link:hover {
-  color: #667eea;
-}
-
+.link:hover,
 .active {
-  color: #4f46c8;;
-  border-bottom: 2px solid #667eea;
+  color: var(--accent-text);
 }
 
-/* Bouton burger - caché sur desktop */
-.burger {
+.active::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.24rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.contactItem {
+  margin-inline-start: auto;
+}
+
+.contact {
+  gap: 0.85rem;
+  padding-inline: 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+
+.contact:hover,
+.contact.active {
+  background: var(--accent-surface);
+  color: var(--accent-text);
+}
+
+.contact.active::after {
+  content: none;
+}
+
+.menuButton {
   display: none;
-  flex-direction: column;
-  gap: 4px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem;
-  z-index: 101;
 }
 
-.burger span {
-  width: 25px;
-  height: 3px;
-  background: #333;
-  transition: all 0.3s ease;
-  border-radius: 2px;
-}
+@media (max-width: 760px) {
+  .nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    min-height: 4.25rem;
+  }
 
-/* Animation du burger en croix */
-.burger span.burgerOpen:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 1px);
-}
+  .menuButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: 0.875rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
 
-.burger span.burgerOpen:nth-child(2) {
-  opacity: 0;
-}
+  .menuIcon {
+    display: block;
+    width: 0.85rem;
+    height: 0.45rem;
+    border-block: 1.5px solid currentColor;
+  }
 
-.burger span.burgerOpen:nth-child(3) {
-  transform: rotate(-45deg) translate(9px, -4px);
-}
-
-/* Responsive : mobile */
-@media (max-width: 768px) {
-  .burger {
-    display: flex;
+  .menuButton[aria-expanded='true'] .menuIcon {
+    height: 0;
+    border-bottom: 0;
   }
 
   .menu {
-    position: fixed;
-    top: 0;
-    right: 0;
-    height: 100vh;
-    width: 70%;
-    max-width: 300px;
-    background: white;
-    flex-direction: column;
-    padding: 5rem 2rem 2rem;
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-    display: flex;
-    transform: translateX(100%);
-    transition: transform 0.3s ease;
-    visibility: hidden;
-    pointer-events: none;
+    display: none;
+    flex: 0 0 100%;
+    padding-block: 0.25rem 0.8rem;
   }
 
-  .menuOpen {
-    right: 0;
-    display: flex;
-    transform: translateX(0);
-    visibility: visible;
-    pointer-events: auto;
+  .open {
+    display: grid;
+    gap: 0;
   }
 
   .menu li {
-    width: 100%;
+    margin: 0;
+    border-top: 1px solid var(--line);
   }
 
   .link {
-    display: block;
-    padding: 1rem;
-    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    min-height: 3rem;
+    padding-inline: 0.7rem;
+  }
+
+  .contact {
+    justify-content: space-between;
+    border: 0;
   }
 
   .active {
-    border-bottom: 2px solid #667eea;
+    background: var(--accent-surface);
+  }
+
+  .active::after {
+    content: none;
   }
 }

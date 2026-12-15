@@ -1,24 +1,10 @@
 .tag {
-    /* display : flex;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    margin: 2rem 1rem ; */
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 0.5rem 1rem;
-    border-radius: 30px;
-    color: white;
-    font-size: 0.9rem;
-    font-weight: 500;
-    backdrop-filter: blur(5px);
-    transition: all 0.8s ease;
-    display: inline-block;
-    margin: 0.5rem;
-}
-
-.tag:hover {
-    background: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.24rem 0.62rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font: 520 0.79rem/1.45 var(--font-body);
+  overflow-wrap: anywhere;
 }

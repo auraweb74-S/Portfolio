@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Dossier local de la mission TezDev
+/mission-portfolio-tezdev/
+
+# Rapports et captures de revue internes
+/docs/revue/

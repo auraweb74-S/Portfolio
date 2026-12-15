@@ -1,16 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-      },
-           {
-       protocol: 'https',
-       hostname: 'oc-static.imgix.net',
-     },
-    ],
+  async redirects() {
+    return [
+      { source: '/a_propos', destination: '/a-propos', permanent: true },
+      { source: '/formation', destination: '/parcours', permanent: true },
+    ]
   },
 }
 
