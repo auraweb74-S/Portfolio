@@ -1,0 +1,6 @@
+.notice { display: grid; gap: clamp(1.25rem, 3vw, 2rem); max-width: 48rem; }
+.notice h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
+.notice h2 { font-size: clamp(1.35rem, 4vw, 1.9rem); }
+.notice p { color: var(--muted); overflow-wrap: anywhere; }
+.notice section p { margin-top: .55rem; }
+.notice a { color: var(--accent); }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Icon from '@/Components/Portfolio/Icon'
@@ -33,15 +34,18 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
   const project = getProject(slug)
-  const { title, headline, summary, category, status, period, artwork, caption, demo, github, flow, additionalFlow, evidence, architecture, limits, screenshots, projectPhases, designComparison } = project
+  const { title, headline, summary, category, status, period, artwork, caption, coverImage, demo, github, flow, additionalFlow, evidence, architecture, limits, screenshots, projectPhases, designComparison } = project
   const related = project.related?.map(findProject).filter((entry) => entry !== undefined)
   const stack = project.technologies?.map(projectTechnology)
   const hasScreenshots = Boolean(screenshots?.length)
+  const coverStyle = coverImage
+    ? { '--cover-aspect-ratio': `${coverImage.width} / ${coverImage.height}` } as CSSProperties
+    : undefined
 
   return (
     <article>
       <header className={styles.caseHero}>
-        <div className={`wrap ${styles.caseGrid}`} data-reveal data-reveal-group>
+        <div className={`wrap ${styles.caseGrid}${coverImage ? ` ${styles.caseGridWithCover}` : ''}`} style={coverStyle} data-reveal data-reveal-group>
           <div>
             <Link prefetch={false} className={`text-link ${styles.backLink}`} href="/projets"><Icon name="back" /> Toutes les réalisations</Link>
             <p className="eyebrow">{categories[category]} · {period ?? statuses[status]}{status === 'archive' && ' · Archive'}</p>
@@ -55,7 +59,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </div>
             )}
           </div>
-          <Visual artwork={artwork} title={title} caption={caption} />
+          <Visual artwork={artwork} title={title} image={coverImage}
+            caption={coverImage?.caption ?? caption} credit={coverImage?.credit}
+            detail={Boolean(coverImage)} loading={coverImage ? 'eager' : undefined}
+            sizes={coverImage ? '(max-width: 880px) 90vw, (max-width: 1380px) 51vw, 692px' : undefined} />
         </div>
       </header>
 

@@ -2,7 +2,8 @@
 .footerInner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.3rem; }
 .footerInner p { color: var(--muted); font-size: .83rem; }
 .footerLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.15rem; }
-.footerLinks a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: .87rem; font-weight: 660; text-decoration: none; }
+.footerLinks a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: var(--muted); font-size: .87rem; font-weight: 660; text-decoration: none; }
+.footerLinks svg { width: .9rem; height: .9rem; }
 .footerLinks a:hover { color: var(--accent); text-decoration: underline; }
 .signature { font-size: 1.16rem; font-weight: 780; letter-spacing: -.06em; text-decoration: none; }
 .signature span { color: var(--accent); }

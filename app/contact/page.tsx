@@ -1,6 +1,5 @@
 import Icon from '@/Components/Portfolio/Icon'
 import { profile } from '@/data/profile'
-import { contactEnabled } from '@/lib/contact-delivery'
 import { pageMetadata } from '@/lib/seo'
 import ContactForm from './ContactForm'
 import styles from './page.module.css'
@@ -28,7 +27,7 @@ export default function ContactPage() {
             <a href={profile.github}>GitHub <Icon name="diagonal" /></a>
           </div>
         </div>
-        <ContactForm email={profile.email} enabled={contactEnabled()} />
+        <ContactForm email={profile.email} />
       </div>
     </section>
   )

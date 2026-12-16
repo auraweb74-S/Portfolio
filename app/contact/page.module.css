@@ -14,6 +14,7 @@
 .contactFormGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
 .contactForm textarea { resize: vertical; }
 .contactForm :global(.button) { margin-top: .15rem; }
+.contactForm :global(.button)[aria-disabled="true"] { cursor: wait; }
 .contactForm .formFeedback:empty { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 .contactForm .formFeedback { padding: .75rem; border: 1px solid var(--accent); border-radius: var(--small-radius); color: var(--accent); background: color-mix(in srgb, var(--glacier) 18%, var(--surface)); }
 
@@ -31,3 +32,8 @@
 .fieldError { color: light-dark(#a02637, #ffafb2); }
 .formFeedback a { display: inline-block; font-weight: 650; }
 .contactLinks a { max-width: 100%; overflow-wrap: anywhere; }
+.privacySummary a, .captcha a { color: var(--accent); font-weight: 650; }
+.captcha { display: grid; gap: .55rem; justify-items: start; padding-top: .8rem; border-top: 1px solid var(--line); }
+.captcha h3 { font-size: 1rem; letter-spacing: normal; }
+.captcha p { color: var(--muted); font-size: .9rem; }
+.captchaStatus:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

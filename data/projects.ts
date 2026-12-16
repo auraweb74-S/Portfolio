@@ -40,6 +40,7 @@ export type PublishedProject = {
   designComparison?: DesignComparison
   screenshots?: ScreenshotGroup[]
   cardImage?: Screenshot
+  coverImage?: Screenshot
   demo?: `https://${string}`
   github?: `https://${string}`
   featured?: boolean

@@ -9,16 +9,39 @@ export type ScreenshotGroup = {
 
 type ProjectMedia = {
   cardImage: Screenshot
+  coverImage: Screenshot
   screenshots: ScreenshotGroup[]
 }
 
 const mohairCredit = 'Interface · Steve Saunier. Visuels · Le Mohair de Champfleury.'
 const courseCredit = 'Interface · Steve Saunier. Médias · ressources pédagogiques OpenClassrooms.'
 
+const mohairHome: Screenshot = {
+  src: '/images/projets/mohair-de-champfleury/01-accueil.webp', width: 1440, height: 1000,
+  alt: 'Accueil du Mohair de Champfleury avec une photographie de chèvres Angora et le lien vers les produits.',
+  caption: 'L’accueil présente l’élevage et mène au catalogue ou aux prochains marchés.',
+  credit: mohairCredit,
+}
+
+const fisheyeProfile: Screenshot = {
+  src: '/images/projets/fisheye/02-profil-galerie.webp', width: 1440, height: 1000,
+  alt: 'Profil fictif avec une galerie de photographies triée par popularité.',
+  caption: 'Le profil réunit les médias, leur ordre de tri et les compteurs de likes.',
+  credit: courseCredit,
+}
+
+const recipeSearch: Screenshot = {
+  src: '/images/projets/les-petits-plats/02-recherche.webp', width: 1440, height: 1000,
+  alt: 'La recherche citron affiche neuf recettes et les premières cartes correspondantes.',
+  caption: 'La recherche textuelle « citron » ramène le compteur à neuf recettes.',
+  credit: courseCredit,
+}
+
 export const projectCaptures: Record<'mohair-de-champfleury' | 'fisheye' | 'les-petits-plats', ProjectMedia> = {
   'mohair-de-champfleury': {
+    coverImage: mohairHome,
     cardImage: {
-      src: '/images/projets/mohair-de-champfleury/carte-recadrage.webp', width: 960, height: 495,
+      src: '/images/projets/mohair-de-champfleury/carte-paysage.webp', width: 960, height: 520,
       alt: 'Accueil du Mohair de Champfleury sur une photographie de chèvres Angora.',
       caption: 'Vitrine du Mohair',
       credit: mohairCredit,
@@ -27,12 +50,7 @@ export const projectCaptures: Record<'mohair-de-champfleury' | 'fisheye' | 'les-
       {
         title: 'Vitrine et catalogue',
         images: [
-          {
-            src: '/images/projets/mohair-de-champfleury/01-accueil.webp', width: 1440, height: 1000,
-            alt: 'Accueil du Mohair de Champfleury avec une photographie de chèvres Angora et le lien vers les produits.',
-            caption: 'L’accueil présente l’élevage et mène au catalogue ou aux prochains marchés.',
-            credit: mohairCredit,
-          },
+          mohairHome,
           {
             src: '/images/projets/mohair-de-champfleury/02-catalogue.webp', width: 1440, height: 1000,
             alt: 'Entrée du catalogue avec la rubrique des pelotes et une photographie des coloris.',
@@ -78,8 +96,9 @@ export const projectCaptures: Record<'mohair-de-champfleury' | 'fisheye' | 'les-
     ],
   },
   fisheye: {
+    coverImage: fisheyeProfile,
     cardImage: {
-      src: '/images/projets/fisheye/carte-recadrage.webp', width: 960, height: 495,
+      src: '/images/projets/fisheye/carte-paysage.webp', width: 960, height: 520,
       alt: 'Profil fictif dans FishEye au-dessus de trois photographies.',
       caption: 'Profil et galerie',
       credit: courseCredit,
@@ -94,12 +113,7 @@ export const projectCaptures: Record<'mohair-de-champfleury' | 'fisheye' | 'les-
             caption: 'Chaque entrée de l’annuaire mène à un profil dynamique. Les profils de la capture sont fictifs.',
             credit: courseCredit,
           },
-          {
-            src: '/images/projets/fisheye/02-profil-galerie.webp', width: 1440, height: 1000,
-            alt: 'Profil fictif avec une galerie de photographies triée par popularité.',
-            caption: 'Le profil réunit les médias, leur ordre de tri et les compteurs de likes.',
-            credit: courseCredit,
-          },
+          fisheyeProfile,
         ],
       },
       {
@@ -139,8 +153,9 @@ export const projectCaptures: Record<'mohair-de-champfleury' | 'fisheye' | 'les-
     ],
   },
   'les-petits-plats': {
+    coverImage: recipeSearch,
     cardImage: {
-      src: '/images/projets/les-petits-plats/carte-recadrage.webp', width: 960, height: 495,
+      src: '/images/projets/les-petits-plats/carte-paysage.webp', width: 960, height: 520,
       alt: 'Recherche citron et filtres Citron et Blender dans Les Petits Plats.',
       caption: 'Recherche et filtres',
       credit: courseCredit,
@@ -155,12 +170,7 @@ export const projectCaptures: Record<'mohair-de-champfleury' | 'fisheye' | 'les-
             caption: 'Le moteur de recherche, les sélecteurs et le compteur accompagnent le catalogue dès l’accueil.',
             credit: courseCredit,
           },
-          {
-            src: '/images/projets/les-petits-plats/02-recherche.webp', width: 1440, height: 1000,
-            alt: 'La recherche citron affiche neuf recettes et les premières cartes correspondantes.',
-            caption: 'La recherche textuelle « citron » ramène le compteur à neuf recettes.',
-            credit: courseCredit,
-          },
+          recipeSearch,
         ],
       },
       {

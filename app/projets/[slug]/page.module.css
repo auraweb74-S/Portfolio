@@ -5,7 +5,29 @@
 .caseHero :global(.eyebrow) { color: var(--warm-ink); }
 .caseHero .caseLead { margin: .85rem 0 .45rem; font-size: clamp(1.15rem,2.5vw,1.8rem); font-weight: 680; letter-spacing: -.04em; }
 .caseActions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; margin-top: 1.25rem; }
-.caseHero [data-visual] { aspect-ratio: 1.28; border-radius: var(--radius); }
+.caseGrid > [data-visual] { border-radius: var(--radius); }
+.caseGrid > [data-visual]:not([data-capture]) { aspect-ratio: 1.28; }
+.caseGridWithCover { grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); }
+.caseGridWithCover h1 { font-size: clamp(2.6rem, 4.8vw, 4.85rem); }
+.caseGridWithCover > [data-capture] {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: var(--night);
+}
+.caseGridWithCover > [data-capture] > img { grid-column: 1 / -1; aspect-ratio: var(--cover-aspect-ratio); }
+.caseGridWithCover [data-visual-caption] { grid-column: 1; grid-row: 2; padding-inline: clamp(.65rem, 2vw, 1rem); }
+.caseGridWithCover > [data-capture] > button {
+  position: static;
+  grid-column: 2;
+  grid-row: 2;
+  margin: .55rem .7rem .55rem 0;
+}
+
+@media (max-width: 880px) {
+  .caseGridWithCover { grid-template-columns: minmax(0,1fr); gap: 1.3rem; }
+}
 .flowSection :global(.section-head) { margin-bottom: .7rem; }
 .flowCard { margin-top: 1.65rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .flowTabs { display: flex; gap: .4rem; padding: .73rem; border-bottom: 1px solid var(--line); }

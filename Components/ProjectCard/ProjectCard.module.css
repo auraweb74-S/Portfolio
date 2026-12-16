@@ -10,6 +10,9 @@
 .cardTitle svg { width: 1rem; align-self: center; color: var(--accent); }
 .projectCard :global(.tags) { margin-top: .5rem; }
 .projectCard [data-visual] { isolation: auto; }
+.projectCard:not(.compact) [data-capture] { aspect-ratio: auto; }
+.projectCard:not(.compact) [data-capture] img { height: auto; }
+.projectCard:not(.compact) [data-capture] [data-visual-caption] { position: static; padding: .3rem .85rem; border-radius: 0; }
 .compact { display: grid; grid-template-columns: minmax(6.5rem, .66fr) minmax(0, 1fr); }
 .compact [data-visual] { height: 100%; aspect-ratio: auto; border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px); }
 .compact .projectCopy { align-content: center; }
