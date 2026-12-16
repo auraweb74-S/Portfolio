@@ -23,8 +23,9 @@ export default function AboutPage() {
           <h2 id="travail">Comment je travaille</h2>
           <p>
             Le management en production m’a appris à comprendre les contraintes d’un métier et à tenir compte du quotidien
-            des équipes. En freelance, j’ai retrouvé ces mêmes questions en accompagnant des clients, de la définition
-            de leur besoin à la mise en ligne. C’est ce lien entre les usages et la technique qui m’intéresse dans les applications métier.
+            des équipes. Mon activité indépendante m’a permis d’explorer la prospection, l’analyse des besoins,
+            le cadrage des prestations et les contraintes économiques d’un projet.
+            C’est ce lien entre les usages, les besoins métier et la technique qui m’intéresse dans le développement logiciel.
           </p>
           <p>
             Ma curiosité pour les sciences et la logique m’a amené à explorer les systèmes et les réseaux. J’aime comprendre

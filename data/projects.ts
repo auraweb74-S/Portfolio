@@ -245,14 +245,7 @@ const projects: (PublishedProject | DraftProject)[] = [
     slug: 'ancien-projet-wordpress',
     category: 'professional',
     visibility: 'draft',
-    note: 'Prototype WordPress. Confirmer l’aboutissement et l’éventuelle mise en ligne avant publication.',
-  },
-  {
-    title: 'Aquario',
-    slug: 'aquario',
-    category: 'professional',
-    visibility: 'draft',
-    note: 'Projet associatif à reprendre et à documenter.',
+    note: 'Prototype WordPress non livré. Projet interrompu pour des raisons budgétaires. Expérience utile en matière de cadrage commercial et de sécurisation des engagements.',
   },
   {
     title: 'Symfo’Flix',

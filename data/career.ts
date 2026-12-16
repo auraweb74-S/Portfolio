@@ -17,7 +17,13 @@ export const career: CareerEntry[] = [
     role: 'Développeur Fullstack',
     status: 'Formation en cours',
     highlight: 'Formation Fullstack en cours',
-    description: 'Spécialisation Full JS / Front-end avancé. Certification RNCP42641 de niveau 6 en préparation.',
+    description: 'Spécialisation Full JS / Front-end avancé. Certification RNCP42641 de niveau 6 en préparation. Consolidation de mes acquis et approfondissement du développement d’applications métier.',
+    details: [
+      'JavaScript, TypeScript, React, Next.js et développement fullstack.',
+      'Algorithmique, architecture applicative, API et persistance des données.',
+      'Accessibilité, performances, refactorisation et qualité logicielle.',
+      'Utilisation raisonnée des outils d’assistance IA, avec relecture et vérification des résultats.',
+    ],
   },
   {
     id: 'aura-web',
@@ -25,7 +31,12 @@ export const career: CareerEntry[] = [
     organization: 'Aura Web',
     role: 'Développeur web freelance',
     status: 'Activité terminée',
-    description: 'Analyse des besoins, relation client, développement avec WordPress et Symfony, mise en ligne et gestion des prestations.',
+    description: 'Activité indépendante exercée parallèlement à mes responsabilités dans le secteur industriel. Cette expérience m’a permis d’aborder le développement web sous un angle entrepreneurial.',
+    details: [
+      'Prospection, analyse des besoins, relation client et définition du périmètre des prestations.',
+      'Conception de solutions web et étude de leur faisabilité technique et économique.',
+      'Apprentissage du cadrage commercial, de la gestion des risques et de la sécurisation des engagements entre client et prestataire.',
+    ],
   },
   {
     id: 'lactalis',
@@ -44,7 +55,14 @@ export const career: CareerEntry[] = [
     period: '2022',
     organization: 'O’clock',
     role: 'Développeur Web et Web Mobile',
-    description: 'Titre professionnel Bac+2, spécialisation PHP / Symfony.',
+    description: 'Formation intensive au développement web et web mobile, sanctionnée par un titre professionnel de niveau Bac+2, avec une spécialisation PHP / Symfony.',
+    details: [
+      'Intégration HTML/CSS, responsive design et interactions JavaScript.',
+      'PHP, programmation orientée objet, SQL, PDO, modélisation relationnelle et architecture MVC.',
+      'Développement et consommation d’API, découverte de Laravel et personnalisation de thèmes WordPress.',
+      'Spécialisation Symfony : Doctrine, Twig, formulaires, migrations, sécurité et gestion des autorisations.',
+      'Projet collectif MyPatrimonio : conception et développement back-end d’une application de gestion locative.',
+    ],
   },
   {
     id: 'canefora',

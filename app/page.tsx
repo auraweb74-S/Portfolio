@@ -36,9 +36,10 @@ export default function Home() {
               Développeur Fullstack <span>JavaScript / TypeScript</span>
             </p>
             <p className={styles.lead}>
-              Développeur web diplômé, j’ai travaillé en freelance et encadré une équipe en production
-              industrielle. Je me spécialise en JavaScript et TypeScript pour développer des applications
-              métier et des produits SaaS au sein d’une équipe technique.
+              Développeur web diplômé depuis 2022, formé à PHP et Symfony, je poursuis aujourd’hui
+              ma spécialisation fullstack JavaScript et TypeScript. Mon parcours entrepreneurial et
+              mon expérience du management industriel nourrissent mon approche du développement
+              d’applications métier et de produits SaaS.
             </p>
             <div className="actions">
               <Link className="button button-primary" href="/projets" prefetch={false}>
