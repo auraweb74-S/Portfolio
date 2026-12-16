@@ -36,14 +36,6 @@ export const profile: Profile = {
   },
 }
 
-export const primaryTechnologies = ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Node.js']
-
-export const skillGroups = [
-  { title: 'Interfaces', skills: ['React', 'Next.js', 'HTML', 'CSS', 'SCSS', 'CSS Modules'] },
-  { title: 'API et données', skills: ['Node.js', 'Express', 'API REST', 'PHP', 'Symfony', 'SQL', 'Prisma', 'SQLite'] },
-  { title: 'Qualité et outils', skills: ['Accessibilité', 'SEO technique', 'Performances web', 'Git', 'GitHub', 'Linux', 'Netlify'] },
-]
-
 export const languages = [
   { name: 'Français', level: 'Langue maternelle' },
   { name: 'Anglais', level: 'C1' },
@@ -56,5 +48,6 @@ export const navigation = [
   { href: '/projets', label: 'Réalisations' },
   { href: '/parcours', label: 'Parcours' },
   { href: '/a-propos', label: 'À propos' },
+  { href: '/developer-lab', label: 'Developer Lab' },
   { href: '/contact', label: 'Contact' },
 ] as const

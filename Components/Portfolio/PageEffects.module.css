@@ -1,0 +1,16 @@
+.backTop {
+  position: fixed;
+  right: max(.8rem, env(safe-area-inset-right));
+  bottom: max(.8rem, env(safe-area-inset-bottom));
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .6rem;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 .4rem 1.35rem #06132233;
+}
+.backTop:hover { border-color: var(--accent); }

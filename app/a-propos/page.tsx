@@ -1,7 +1,12 @@
 import Link from 'next/link'
-import Tag from '@/Components/Tag/Tag'
-import { languages, primaryTechnologies, skillGroups } from '@/data/profile'
+import Icon from '@/Components/Portfolio/Icon'
+import Portrait from '@/Components/Portfolio/Portrait'
+import { languages } from '@/data/profile'
+import { projectTechnology, publishedProjects } from '@/data/projects'
+import { relatedTools, skillGroups } from '@/data/skills'
+import { technologies, technologyId } from '@/data/technologies'
 import { pageMetadata } from '@/lib/seo'
+import SkillExplorer from './SkillExplorer'
 import styles from './page.module.css'
 
 export const metadata = pageMetadata(
@@ -10,63 +15,64 @@ export const metadata = pageMetadata(
   '/a-propos',
 )
 
-export default function AboutPage() {
+const groups = skillGroups.map(({ title, skills }) => ({
+  title,
+  skills: skills.map((skill) => ({
+    ...skill,
+    projects: publishedProjects
+      .filter(({ technologies }) => technologies?.map(projectTechnology).some(({ id, individual }) => id === skill.id && individual))
+      .map(({ slug, title, headline, artwork }) => ({ slug, title, headline, artwork })),
+  })),
+}))
+
+export default async function AboutPage({ searchParams }: {
+  searchParams: Promise<{ competence?: string | string[] }>
+}) {
+  const { competence } = await searchParams
+  const initialSkill = technologyId(typeof competence === 'string' ? competence : null)
   return (
-    <div className="container">
-      <header className="page-intro">
-        <h1>À propos</h1>
-        <p className="page-lead">Développeur web, avec un parcours de freelance et de management industriel.</p>
+    <>
+      <header className={styles.aboutEdition}>
+        <div className={`wrap ${styles.aboutEditionGrid}`} data-reveal data-reveal-group>
+          <div className={styles.aboutEditionCopy}>
+            <p className="eyebrow">Profil professionnel</p>
+            <h1>À propos<span className="accent-dot" aria-hidden="true">.</span></h1>
+            <p className={styles.editorialLine}>Comprendre les usages,<br /> puis construire la solution.</p>
+            <p>Développeur web diplômé depuis 2022, je poursuis ma spécialisation fullstack JavaScript et TypeScript. Le management industriel et la relation client ont aiguisé mon intérêt pour les applications métier.</p>
+            <p className={styles.aboutLang}>Français langue maternelle · Anglais C1</p>
+          </div>
+          <Portrait />
+        </div>
       </header>
 
-      <div className={styles.layout}>
-        <section className={styles.bio} aria-labelledby="travail">
-          <h2 id="travail">Comment je travaille</h2>
-          <p>
-            Le management en production m’a appris à comprendre les contraintes d’un métier et à tenir compte du quotidien
-            des équipes. Mon activité indépendante m’a permis d’explorer la prospection, l’analyse des besoins,
-            le cadrage des prestations et les contraintes économiques d’un projet.
-            C’est ce lien entre les usages, les besoins métier et la technique qui m’intéresse dans le développement logiciel.
-          </p>
-          <p>
-            Ma curiosité pour les sciences et la logique m’a amené à explorer les systèmes et les réseaux. J’aime comprendre
-            les outils que j’utilise, du poste Linux à la persistance des données, et confronter ce que j’apprends à la pratique.
-          </p>
-          <Link className="text-link" href="/projets#lab">Explorer le Developer Lab <span aria-hidden="true">↗</span></Link>
-        </section>
+      <section className={`wrap section ${styles.skillsEdition}`} id="competences" data-reveal>
+        <header className="section-head">
+          <div><p className="eyebrow">Technique et usages</p><h2>Des compétences aux projets</h2><p className="section-intro">Choisissez une compétence pour retrouver les décisions et les réalisations associées.</p></div>
+        </header>
+        <SkillExplorer key={initialSkill} groups={groups} initialSkill={initialSkill} />
+        <p className={styles.tools}>Autres outils et pratiques abordés dans mon parcours</p>
+        <ul className="tags" role="list">{relatedTools.map((id) => <li key={id}>{technologies[id]}</li>)}</ul>
+      </section>
 
-        <aside className={styles.languages} aria-labelledby="langues">
-          <h2 id="langues">Langues</h2>
-          <dl>
-            {languages.map(({ name, level }) => (
-              <div key={name}><dt>{name}</dt><dd>{level}</dd></div>
-            ))}
-          </dl>
-        </aside>
-
-        <section className={styles.skills} aria-labelledby="competences">
-          <h2 id="competences">Compétences</h2>
-          <p className={styles.primary}>Stack principale <strong>{primaryTechnologies.join(' · ')}</strong></p>
-          <div className={styles.skillGrid}>
-            {skillGroups.map(({ title, skills }) => (
-              <div className={styles.skillGroup} key={title}>
-                <h3>{title}</h3>
-                <ul className="tags" role="list">
-                  {skills.map((skill) => <li key={skill}><Tag>{skill}</Tag></li>)}
-                </ul>
-              </div>
-            ))}
+      <section className={styles.aboutMethod}>
+        <div className={`wrap section ${styles.methodGrid}`} data-reveal>
+          <div><p className="eyebrow">Ma manière de travailler</p><h2>Partir des contraintes du métier</h2></div>
+          <div>
+            <p>Le management en production m’a appris à comprendre les contraintes d’un métier et à tenir compte du quotidien des équipes. Chez Aura Web, j’ai abordé la prospection, l’analyse des besoins, le cadrage des prestations et les contraintes économiques d’un projet.</p>
+            <p>En développement, je m’attache à justifier les choix et à vérifier le résultat. Cette méthode guide autant mes projets que mes expérimentations, du poste Linux à la persistance des données.</p>
+            <Link prefetch={false} className="text-link" href="/developer-lab">Voir mes méthodes dans le Lab <Icon name="arrow" /></Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className={styles.personal} aria-labelledby="engagements">
-          <h2 id="engagements">Engagements citoyens</h2>
-          <p>Conseiller syndical de copropriété et délégué des parents d’élèves.</p>
+      <div className={`wrap section ${styles.moreAbout}`} data-reveal>
+        <section>
+          <h2>Langues</h2>
+          <dl>{languages.map(({ name, level }) => <div key={name}><dt>{name}</dt><dd>{level}</dd></div>)}</dl>
         </section>
-        <section className={styles.personal} aria-labelledby="interets">
-          <h2 id="interets">Centres d’intérêt</h2>
-          <p>Badminton, tai-chi, sciences, informatique et culture japonaise.</p>
-        </section>
+        <section><h2>Engagements citoyens</h2><p>Conseiller syndical de copropriété et délégué des parents d’élèves.</p></section>
+        <section><h2>Centres d’intérêt</h2><p>Badminton, tai-chi, sciences, informatique et culture japonaise.</p></section>
       </div>
-    </div>
+    </>
   )
 }

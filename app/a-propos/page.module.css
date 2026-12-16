@@ -1,92 +1,70 @@
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  gap: 2.15rem clamp(1.45rem, 6vw, 5rem);
-  padding-bottom: clamp(3rem, 7vw, 6rem);
+.aboutEdition h1 { font-family: var(--display-serif); font-weight: 500; letter-spacing: -.085em; line-height: .87; }
+.aboutEditionGrid { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.2fr); gap: clamp(1.5rem,7vw,6.3rem); align-items: center; padding-block: clamp(2.4rem,5vw,4.9rem); }
+.aboutEdition [data-portrait] { width: min(100%, 24rem); border-radius: .15rem; justify-self: start; box-shadow: .8rem .8rem 0 #dabf9d80; }
+.aboutEdition h1 { font-size: clamp(4rem,9vw,8.5rem); }
+.aboutEditionCopy .editorialLine { margin: 1rem 0 .55rem; color: var(--ink); font-family: var(--display-serif); font-size: clamp(1.45rem, 3.2vw, 2.7rem); line-height: 1.1; }
+.aboutEditionCopy > p:not(.editorialLine) { max-width: 52ch; color: var(--muted); }
+.aboutLang { margin-top: 1.05rem; font-size: .82rem; font-weight: 650; }
+.skillControls { display: grid; gap: 1rem; }
+.skillGroup { min-width: 0; margin: 0; padding: .6rem .8rem .85rem; border: 1px solid var(--line); border-radius: var(--small-radius); background: var(--surface); }
+.skillGroup legend { padding: 0 .25rem; font-weight: 700; font-size: .9rem; }
+.skillButtons { display: flex; flex-wrap: wrap; gap: .45rem; }
+.skillButton { min-height: 2.75rem; padding: .32rem .66rem; border: 1px solid var(--line-strong); border-radius: 99px; background: var(--paper); color: var(--ink); font-size: .86rem; font-weight: 650; }
+.skillButton:hover { border-color: var(--accent); color: var(--accent); }
+.skillButton[aria-pressed="true"] { color: var(--night); background: var(--glacier); border-color: #55a3ac; }
+.skillEvidence { padding: clamp(1rem,3vw,2.2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.skillEvidence h3 { margin: .38rem 0 .48rem; font-size: clamp(1.65rem,3.4vw,2.55rem); }
+.skillEvidence p:not(:global(.eyebrow)) { color: var(--muted); }
+.skillProjects { display: grid; gap: .52rem; margin: 1rem 0 .65rem; padding: 0; list-style: none; }
+.skillProjectButton { display: flex; align-items: center; gap: .74rem; min-height: 3.55rem; padding: .58rem .7rem; width: 100%; text-align: left; text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .54rem; }
+.skillProjectButton:hover { border-color: var(--accent); }
+.skillProjectButton small { display: block; margin-top: .14rem; color: var(--muted); font-size: .82rem; line-height: 1.35; }
+.skillProjectButton svg { margin-left: auto; color: var(--accent); }
+.projectSwatch { display: block; width: .53rem; align-self: stretch; flex-shrink: 0; border-radius: .2rem; background: var(--turquoise); }
+.swatchMohair, .swatchOchre { background: #b4835a; }
+.swatchIris { background: #478d9d; }
+.swatchRecipes { background: #a68635; }
+.swatchViolet { background: #847497; }
+.swatchSage { background: #759e78; }
+.skillsEdition .skillControls { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem; }
+.skillsEdition .skillEvidence { margin-top: 1.2rem; border-left: .35rem solid var(--accent); }
+.skillsEdition .skillProjects { grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+.skillsEdition .skillProjectButton { height: 100%; }
+.aboutMethod { background: var(--warm); }
+.methodGrid { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1fr); gap: clamp(1.15rem,5vw,4.5rem); }
+.methodGrid p:not(:global(.eyebrow)) { max-width: 60ch; color: var(--muted); }
+.methodGrid p + p { margin-top: .6rem; }
+.methodGrid :global(.text-link) { margin-top: .65rem; }
+
+@media (max-width: 720px) {
+  .aboutEditionGrid, .methodGrid { grid-template-columns: 1fr; }
+  .aboutEditionCopy { order: -1; }
+  .skillsEdition .skillControls { grid-template-columns: 1fr; }
 }
 
-.layout h2 {
-  margin-bottom: 0.7rem;
-  font-size: clamp(1.55rem, 3vw, 2.2rem);
-  letter-spacing: -0.052em;
+@media (max-width: 480px) {
+  .aboutEdition h1 { font-size: clamp(3.9rem,15.2vw,6rem); }
 }
-
-.bio p,
-.personal p {
-  max-width: 62ch;
-  color: var(--text-muted);
+.aboutEdition {
+  --ink: light-dark(#192d42, #f8eddf);
+  --muted: light-dark(#46596d, #dec9b8);
+  --accent: light-dark(#09686d, #9ce0e0);
+  --focus: var(--accent);
+  color: var(--ink);
+  background: light-dark(#f5eee1, #2d2726);
 }
-
-.bio p + p {
-  margin-top: 0.8rem;
+.aboutEdition [data-portrait] figcaption {
+  background: light-dark(#f9f2e7, #242020);
+  border-top: 2px solid #ad8b71;
+  color: var(--ink);
 }
-
-.bio a {
-  margin-top: 0.5rem;
-}
-
-.languages {
-  align-self: start;
-  padding: 1.25rem 1.35rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.languages dl div {
-  display: grid;
-  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
-  gap: 0.2rem 0.7rem;
-  padding-block: 0.6rem;
-  border-top: 1px solid var(--line);
-}
-
-.languages dt {
-  font-weight: 650;
-}
-
-.languages dd {
-  color: var(--text-muted);
-}
-
-.skills {
-  grid-column: 1 / -1;
-  padding-block: 1.8rem 1.3rem;
-  border-block: 1px solid var(--line-strong);
-}
-
-.primary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  color: var(--text-muted);
-}
-
-.primary strong {
-  color: var(--accent-text);
-}
-
-.skillGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-.skillGroup {
-  padding: 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.skillGroup h3 {
-  margin-bottom: 0.65rem;
-  font-size: 1.18rem;
-}
-
-@media (max-width: 760px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-}
+.aboutEdition [data-portrait] figcaption span { color: var(--muted); }
+.aboutEdition [data-portrait] figcaption strong span, .aboutEdition [data-portrait] svg { color: var(--accent); }
+.skillButton, .skillProjectButton { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.tools { margin: 1.15rem 0 .45rem; color: var(--muted); font-size: .86rem; }
+.moreAbout { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.moreAbout section { padding: clamp(1rem, 3vw, 1.55rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.moreAbout h2 { font-size: 1.55rem; margin-bottom: .65rem; }
+.moreAbout p, .moreAbout dd { color: var(--muted); }
+.moreAbout dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .6rem; padding: .3rem 0; border-top: 1px solid var(--line); }
+.moreAbout dt { font-weight: 650; }

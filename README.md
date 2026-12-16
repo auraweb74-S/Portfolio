@@ -15,44 +15,37 @@ Ouvrir [le portfolio en local](http://localhost:3000). Pour vérifier un rendu d
 
 ## Architecture
 
-Le site utilise Next.js 16 (App Router), React 19, TypeScript, CSS Modules et ESLint 9. Next.js génère les pages publiques à la compilation. Le menu utilise React côté navigateur pour l’ouverture sur mobile et l’état actif. Les autres composants du portfolio sont rendus côté serveur.
-
-Le portfolio a fait l’objet de vérifications techniques, de tests responsive, de contrôles d’accessibilité et de mesures de performance Lighthouse.
+Le site utilise Next.js 16 (App Router), React 19, TypeScript, CSS Modules et ESLint 9. Les études de cas ont des routes prégénérées et des métadonnées propres. Le serveur lit les paramètres initiaux du catalogue et d’À propos. Les composants clients prennent en charge le menu, le thème, les filtres, les compétences, les dialogues, le parcours du Mohair, la démo de recettes et le formulaire.
 
 | Emplacement | Rôle |
 | --- | --- |
-| `app/` | Layout, pages, fiches, écran 404, sitemap, robots et carte sociale |
-| `Components/` | Navigation, pied de page, étiquettes et cartes de réalisations |
-| `data/profile.ts` | Identité, coordonnées publiques, compétences, langues et ressources du profil |
-| `data/projects.ts` | Catégories, statuts, types et contenu des fiches |
-| `data/career.ts` | Expériences, formations et certifications |
-| `lib/seo.ts` | Configuration de l’indexation et générateur de métadonnées |
-| `lib/cv.ts` et `app/cv/` | Disponibilité du CV et téléchargement à une adresse stable |
+| `app/` | Pages, études de cas, Developer Lab, écran 404, sitemap, robots et carte sociale |
+| `Components/Portfolio/` | Portrait, visuels, visionneuse, icônes et apparitions à l’écran |
+| `Components/ProjectCard/` | Cartes réutilisées sur l’accueil, le catalogue et les parcours connexes |
+| `data/projects.ts`, `data/catalogue-options.ts` | Réalisations publiques, catégories et statuts |
+| `data/technologies.ts`, `data/skills.ts` | Identifiants techniques, alias de recherche et compétences |
+| `data/profile.ts`, `data/career.ts`, `data/lab.ts` | Identité, langues, expériences, formations, certifications et notes du Lab |
+| `lib/catalogue.ts` | Encodage des critères, normalisation et combinaison des filtres |
+| `lib/seo.ts`, `lib/cv.ts` | Indexation, métadonnées et téléchargement du CV |
 
-```mermaid
-flowchart LR
-    A["data/projects.ts"] --> B["publishedProjects"]
-    B --> C["Accueil et catalogue"]
-    B --> D["Fiches statiques /projets/[slug]"]
-    B --> E["Sitemap de production"]
-```
-
-TypeScript était déjà présent comme dépendance transitive de l’outillage ESLint. Il devient une dépendance de développement explicite, avec les définitions de types de React, React DOM et Node.js. Le chargement de la police, le traitement des futures images, les redirections et le rendu de la carte sociale utilisent les fonctionnalités de Next.js.
+Le catalogue synchronise les critères avec l’historique natif du navigateur. Les filtres et la remise à zéro créent une entrée. Une session de saisie regroupe les frappes dans une seule entrée. Le catalogue accepte aussi une soumission GET. Les liens depuis une compétence ajoutent `apport=personnel` pour écarter les technologies qui relèvent uniquement d’un travail d’équipe. Les résultats, la fiche et le sitemap partagent les mêmes slugs.
 
 ## Ajouter une réalisation
 
-1. Ajouter une entrée dans `data/projects.ts` avec un slug unique en minuscules, composé de mots séparés par des tirets. Choisir l’univers, puis utiliser `visibility: 'draft'` pendant la préparation.
-2. Pour publier, renseigner `visibility: 'published'`, le statut et le résumé. Compléter les champs réellement documentés, comme le contexte, la contribution personnelle ou les fonctionnalités. Les champs facultatifs vides ne s’affichent pas.
-3. Utiliser uniquement des URL publiques pour `demo` et `github`. Une capture validée se place dans `public/images/`, en WebP ou AVIF sans métadonnées sensibles. Renseigner `src`, `width`, `height` et `alt` dans `screenshots`. La première capture remplace automatiquement l’illustration de la carte. Pour un recadrage distinct, ajouter `thumbnail` avec son chemin et ses dimensions. `caption` et `credit` permettent de légender et d’attribuer l’image dans la fiche.
-4. Activer `featured: true` pour faire apparaître la fiche sur l’accueil. Relancer le build, puis vérifier sa carte, sa fiche et ses métadonnées.
-
-Les brouillons restent dans le fichier de données et sont filtrés avant la génération du catalogue, des pages statiques et du sitemap. Leur URL retourne une 404. Comme le dépôt est public, les notes de brouillon doivent rester publiables. Conserver les sources privées et les documents confidentiels hors du dépôt.
+1. Préparer les brouillons, preuves et ressources de travail dans le dossier local ignoré `mission-portfolio-tezdev/`. Ajouter une entrée à `data/projects.ts` après validation de sa diffusion.
+2. Choisir un slug unique, une catégorie et un statut. Utiliser les identifiants de `data/technologies.ts`. Un libellé de version est facultatif. Pour une technologie attribuée au collectif, préciser `scope: 'team'`.
+3. Renseigner les liens publics et les contributions vérifiables. Une capture autorisée se place dans `public/images/` avec ses dimensions, son texte alternatif, sa légende et son crédit. La première capture sert à la carte. Sans capture, le site affiche l’illustration d’origine.
+4. Activer `featured: true` pour sélectionner le projet sur l’accueil. Relancer le build et vérifier les liens depuis le parcours ou les compétences.
 
 ## Personnaliser le site
 
-Les couleurs, les espacements partagés et les styles de base se trouvent dans `app/globals.css`. Chaque CSS Module règle la composition de sa page ou de son composant. Les illustrations de remplacement sont dessinées en CSS et SVG dans `Components/ProjectCard/`. La police Inter est chargée localement par `next/font/local` et accompagnée de sa licence dans `app/fonts/`.
+Les couleurs, espacements et primitives partagés se trouvent dans `app/globals.css`. Chaque CSS Module règle sa composition. Les illustrations originales sont dans `public/images/illustrations/`. La police Inter est chargée localement par `next/font/local`. Les thèmes suivent initialement le système. Le choix manuel est enregistré localement et lu avant le premier affichage. Les apparitions démarrent à l’entrée dans le viewport quand les préférences d’animation le permettent.
 
-Pour remplacer le portrait, placer le fichier autorisé dans `public/images/` et mettre à jour le chemin, le texte alternatif et les dimensions de `profile.portrait`. Documenter les sources et les droits des visuels utilisés.
+Pour remplacer le portrait, placer le fichier autorisé dans `public/images/` et mettre à jour le chemin, le texte alternatif et les dimensions de `profile.portrait`.
+
+## Activer le contact après validation
+
+Le formulaire valide la saisie localement et propose l’adresse email directe. Le serveur renvoie HTTP 503 tant que le transport reste à configurer. Après choix du service et validation de la confidentialité, raccorder son transport côté serveur dans `lib/contact-delivery.ts`, avec une protection antispam, des limites d’usage adaptées et un transport qui confirme réellement la remise au prestataire. La route borne la taille du message et valide l’origine, le format JSON et les champs. Garder les secrets dans l’environnement serveur et ne pas journaliser les messages. Vérifier la rétention et le traitement des données par le prestataire avant activation.
 
 ## Mettre à jour le CV
 

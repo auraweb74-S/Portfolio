@@ -4,17 +4,14 @@ import styles from './Footer.module.css'
 
 export default function Footer() {
   return (
-    <footer className={styles.footer}>
-      <div className={`container ${styles.inner}`}>
-        <Link className={styles.identity} href="/" prefetch={false}>
-          <span className="brand-signature">{profile.name}<span aria-hidden="true">.</span></span>
-        </Link>
-        <p>{profile.location}</p>
-        <ul className={styles.links}>
-          <li><a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a></li>
-          <li><a href={profile.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></a></li>
-          <li><Link href="/contact" prefetch={false}>Contact <span aria-hidden="true">→</span></Link></li>
-        </ul>
+    <footer className={styles.siteFooter}>
+      <div className={`wrap ${styles.footerInner}`}>
+        <div><Link prefetch={false} className={styles.signature} href="/">{profile.name}<span aria-hidden="true">.</span></Link><p>Développeur fullstack · {profile.location}</p></div>
+        <nav className={styles.footerLinks} aria-label="Liens de pied de page">
+          <a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+          <a href={profile.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></a>
+          <Link prefetch={false} href="/contact">Contact <span aria-hidden="true">→</span></Link>
+        </nav>
       </div>
     </footer>
   )

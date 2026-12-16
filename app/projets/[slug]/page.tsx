@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import Tag from '@/Components/Tag/Tag'
-import { categories, publishedProjects, statusLabels } from '@/data/projects'
+import Icon from '@/Components/Portfolio/Icon'
+import ProjectCard from '@/Components/ProjectCard/ProjectCard'
+import Visual from '@/Components/Portfolio/Visual'
+import { categories, findProject, projectTechnology, publishedProjects, statuses } from '@/data/projects'
 import { pageMetadata } from '@/lib/seo'
+import CaseFlow from './CaseFlow'
+import RecipeDemo from './RecipeDemo'
 import styles from './page.module.css'
 
 type ProjectPageProps = { params: Promise<{ slug: string }> }
@@ -16,7 +19,7 @@ export function generateStaticParams() {
 }
 
 function getProject(slug: string) {
-  const project = publishedProjects.find((entry) => entry.slug === slug)
+  const project = findProject(slug)
   if (!project) notFound()
   return project
 }
@@ -30,97 +33,85 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
   const project = getProject(slug)
-  const category = categories.find(({ id }) => id === project.category)
-
-  const sections = [
-    { title: 'Contexte', content: project.context },
-    { title: 'Problématique', content: project.problem },
-    { title: 'Objectifs', content: project.objectives },
-    { title: 'Fonctionnalités', content: project.features },
-    { title: 'Architecture', content: project.architecture },
-    { title: 'Ma contribution', content: project.contribution },
-    { title: 'Difficultés rencontrées', content: project.difficulties },
-    { title: 'Solutions apportées', content: project.solutions },
-    { title: 'Apprentissages', content: project.learnings },
-    { title: 'Périmètre du projet', content: project.limitations },
-    { title: 'Perspectives', content: project.nextSteps },
-  ]
+  const { title, headline, summary, category, status, period, artwork, caption, demo, github, flow, additionalFlow, evidence, architecture, limits, screenshots } = project
+  const related = project.related?.map(findProject).filter((entry) => entry !== undefined)
+  const stack = project.technologies?.map(projectTechnology)
 
   return (
-    <article className={styles.project}>
-      <header className={`dark-surface ${styles.banner}`}>
-        <div className="container">
-          <Link className="text-link" href="/projets" prefetch={false}><span aria-hidden="true">←</span> Toutes les réalisations</Link>
-          <div className={styles.projectMeta}>
-            {category && <span className="eyebrow" lang="en">{category.label}</span>}
-            <span className={styles.status}>{statusLabels[project.status]}</span>
-            {project.period && <span>{project.period}</span>}
+    <article>
+      <header className={styles.caseHero}>
+        <div className={`wrap ${styles.caseGrid}`} data-reveal data-reveal-group>
+          <div>
+            <Link prefetch={false} className={`text-link ${styles.backLink}`} href="/projets"><Icon name="back" /> Toutes les réalisations</Link>
+            <p className="eyebrow">{categories[category]} · {period ?? statuses[status]}{status === 'archive' && ' · Archive'}</p>
+            <h1>{title}<span className="accent-dot" aria-hidden="true">.</span></h1>
+            <p className={styles.caseLead}>{headline}</p><p>{summary}</p>
+            {demo && <a className="button primary" href={demo}>Voir le site public <Icon name="diagonal" /></a>}
+            {github && <a className="button primary" href={github}>Consulter le dépôt public <Icon name="diagonal" /></a>}
           </div>
-          <h1>{project.title}</h1>
-          <p>{project.summary}</p>
+          <Visual artwork={artwork} title={title} caption={caption} />
         </div>
       </header>
 
-      <div className={`container ${styles.body}`}>
-        <div className={styles.story}>
-          {sections.map(({ title, content }) => {
-            if (!content?.length) return null
+      {flow && (
+        <section className={`wrap section ${styles.flowSection}`} data-reveal>
+          <header className="section-head"><div><p className="eyebrow">Choix techniques et métier</p><h2>{flow.title}</h2></div></header>
+          <p className="section-intro">{flow.intro}</p>
+          <CaseFlow nodes={flow.nodes} steps={flow.steps} />
+          {additionalFlow && (
+            <section className={styles.additionalFlow}>
+              <h3>{additionalFlow.title}</h3>
+              <p className="section-intro">{additionalFlow.intro}</p>
+              <CaseFlow nodes={additionalFlow.nodes} />
+            </section>
+          )}
+        </section>
+      )}
 
-            return (
-              <section key={title}>
-                <h2>{title}</h2>
-                {typeof content === 'string' ? <p>{content}</p> : (
-                  <ul className="prose-list">
-                    {content.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
-                )}
-              </section>
-            )
-          })}
-        </div>
+      {slug === 'les-petits-plats' && <RecipeDemo />}
 
-        {(Boolean(project.technologies?.length) || project.demo || project.github) && (
-          <aside className={styles.sidebar} aria-label="Technologies et liens du projet">
-            {Boolean(project.technologies?.length) && (
-              <section>
-                <h2>Technologies</h2>
-                <ul className="tags" role="list">
-                  {project.technologies?.map((technology) => (
-                    <li key={technology}><Tag>{technology}</Tag></li>
+      {(evidence || architecture || limits) && (
+        <section className={styles.caseEvidence}>
+          <div className={`wrap section ${styles.caseEvidenceGrid}`} data-reveal>
+            {evidence && (
+              <div>
+                <p className="eyebrow">Conception et mise en œuvre</p><h2>{category === 'collectif' ? 'Mes contributions back-end' : 'Travail et décisions'}</h2>
+                <ul className={styles.evidenceList} role="list">
+                  {evidence.map(({ title, text, reference }) => (
+                    <li key={title}><strong>{title}</strong><p>{text}</p>{reference && <small className={styles.reference}>{reference}</small>}</li>
                   ))}
                 </ul>
-              </section>
-            )}
-            {(project.demo || project.github) && (
-              <div className="actions">
-                {project.demo && <a className="button button-primary" href={project.demo}>Visiter le site <span aria-hidden="true">↗</span></a>}
-                {project.github && <a className="button" href={project.github}>Voir le dépôt GitHub <span aria-hidden="true">↗</span></a>}
               </div>
             )}
-          </aside>
-        )}
+            <aside className={styles.evidenceAside} aria-label="Architecture et périmètre">
+              <h2>{architecture ? 'Architecture' : 'Périmètre'}</h2>
+              {architecture && <p>{architecture}</p>}
+              {stack && <ul className="tags" role="list" aria-label="Technologies du projet">
+                {stack.map(({ id, label, individual }) => <li key={id}>{label}{!individual && ' · Équipe'}</li>)}
+              </ul>}
+              {limits && <>{architecture && <h3>Périmètre et vérifications</h3>}<p>{limits}</p></>}
+            </aside>
+          </div>
+        </section>
+      )}
 
-        {Boolean(project.screenshots?.length) && (
-          <section className={styles.gallery}>
-            <h2>Captures du projet</h2>
-            {project.screenshots?.map(({ src, alt, width, height, caption, credit }) => (
-              <figure key={src}>
-                <Image src={src} alt={alt} width={width} height={height} sizes="(max-width: 850px) 90vw, 768px" />
-                {(caption || credit) && (
-                  <figcaption>
-                    {caption && <span>{caption}</span>}
-                    {credit && (
-                      <span>
-                        {credit.href ? <a href={credit.href}>{credit.text}</a> : credit.text}
-                      </span>
-                    )}
-                  </figcaption>
-                )}
-              </figure>
+      {!!screenshots?.length && (
+        <section className="wrap section" data-reveal>
+          <h2>Captures du projet</h2>
+          <div className={styles.gallery}>
+            {screenshots.map((image) => (
+              <Visual key={image.src} artwork={artwork} image={image} title={title} caption={image.credit ? `${image.caption} · ${image.credit}` : image.caption} />
             ))}
-          </section>
-        )}
-      </div>
+          </div>
+        </section>
+      )}
+
+      {!!related?.length && (
+        <section className={`wrap section ${styles.related}`} data-reveal>
+          <h2>Deux autres problèmes techniques</h2>
+          <div className={styles.catalogueGrid}>{related.map((entry) => <ProjectCard key={entry.slug} project={entry} compact />)}</div>
+        </section>
+      )}
     </article>
   )
 }

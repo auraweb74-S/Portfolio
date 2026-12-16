@@ -1,5 +1,8 @@
-import { career, certifications } from '@/data/career'
+import Link from 'next/link'
 import CvDownload from '@/Components/CvDownload/CvDownload'
+import Icon from '@/Components/Portfolio/Icon'
+import { career, certifications, technicalMilestones } from '@/data/career'
+import { findProject } from '@/data/projects'
 import { pageMetadata } from '@/lib/seo'
 import styles from './page.module.css'
 
@@ -9,50 +12,79 @@ export const metadata = pageMetadata(
   '/parcours',
 )
 
+const highlights = ['lactalis', 'aura-web', 'oclock']
+const featured = highlights.map((key) => career.find(({ id }) => id === key)!)
+const other = career.filter(({ id }) => !highlights.includes(id))
+
+function Experience({ entry }: { entry: (typeof career)[number] }) {
+  const { id, period, organization, role, highlight, status, description, details } = entry
+  return (
+    <article id={id} className={`${styles.experience} ${id === 'lactalis' ? 'on-night' : id === 'aura-web' ? styles.warmCard : styles.surfaceCard}`}>
+      <p className="eyebrow">{period} · {organization}</p>
+      <h3>{role}</h3>
+      {highlight && <p className={styles.highlight}>{highlight}</p>}
+      {status && <p className={styles.status}>{status}</p>}
+      <p>{description}</p>
+      {details && (
+        <details>
+          <summary>{id === 'oclock' || id === 'openclassrooms' ? 'Programme et compétences' : 'Missions et responsabilités'}</summary>
+          <ul className="prose-list">{details.map((item) => <li key={item}>{item}</li>)}</ul>
+        </details>
+      )}
+      {id === 'aura-web' && <p className={styles.asideNote}>Un prototype WordPress a été interrompu avant livraison pour des raisons budgétaires. Cette expérience a nourri mon approche du périmètre et des engagements.</p>}
+    </article>
+  )
+}
+
 export default function CareerPage() {
   return (
-    <div className="container">
-      <header className="page-intro">
-        <h1>Parcours</h1>
-        <p className="page-lead">
-          De la relation client au management industriel et au développement web, j’ai appris à comprendre
-          les besoins, à organiser le travail et à suivre une activité dans la durée.
-        </p>
-        <CvDownload className={`button ${styles.cv}`} />
+    <>
+      <header className={`subhero ${styles.careerHero}`}>
+        <div className="wrap" data-reveal>
+          <p className="eyebrow">Parcours professionnel et formation</p><h1>Parcours<span className="accent-dot" aria-hidden="true">.</span></h1>
+          <p>Du management industriel au développement logiciel. J’ai appris à analyser un besoin, à structurer une solution et à travailler avec des interlocuteurs aux attentes différentes.</p>
+          <div className="action-row">
+            <Link prefetch={false} className="button primary" href="/a-propos#competences">Explorer les compétences <Icon name="arrow" /></Link>
+            <CvDownload className="button" />
+          </div>
+        </div>
       </header>
-
-      <div className={styles.layout}>
-        <section aria-labelledby="chronologie">
-          <h2 id="chronologie" className={styles.heading}>Expériences et formations</h2>
+      <div className={`wrap section ${styles.careerLayout}`}>
+        <section aria-labelledby="chronologie" data-reveal>
+          <p className="eyebrow">Formation et pratique</p><h2 id="chronologie">La progression technique</h2>
           <ol className={styles.timeline} role="list">
-            {career.map(({ id, period, organization, role, description, details, status }) => (
-              <li className={styles.entry} id={id} key={id}>
-                <p className="eyebrow">{period}</p>
+            {technicalMilestones.map(({ period, title, text, projects }) => (
+              <li key={title}>
+                <span className={styles.timelineTime}>{period}</span>
                 <div>
-                  <h3>{role}</h3>
-                  <p className={styles.organization}>{organization}</p>
-                  {status && <p className={styles.status}>{status}</p>}
-                  <p className={styles.description}>{description}</p>
-                  {details && (
-                    <ul className="prose-list">
-                      {details.map((detail) => <li key={detail}>{detail}</li>)}
-                    </ul>
-                  )}
+                  <h3>{title}</h3><p>{text}</p>
+                  <div className={styles.timelineLinks}>
+                    {projects.map(findProject).filter((project) => project !== undefined).map(({ slug, title }) => (
+                      <Link prefetch={false} key={slug} className="small-link" href={`/projets/${slug}`}>{title} <Icon name="diagonal" /></Link>
+                    ))}
+                  </div>
                 </div>
               </li>
             ))}
           </ol>
+          <section className={styles.certifications} aria-labelledby="certifications">
+            <h2 id="certifications">Certifications</h2>
+            <dl>{certifications.map(({ name, detail }) => <div key={name}><dt>{name}</dt><dd>{detail}</dd></div>)}</dl>
+          </section>
         </section>
 
-        <section className={styles.certifications} aria-labelledby="certifications">
-          <h2 id="certifications" className={styles.heading}>Certifications</h2>
-          <dl>
-            {certifications.map(({ name, detail }) => (
-              <div key={name}><dt>{name}</dt><dd>{detail}</dd></div>
-            ))}
-          </dl>
-        </section>
+        <aside className={styles.careerAside} aria-label="Expériences et diplôme web" data-reveal>
+          {featured.map((entry) => <Experience key={entry.id} entry={entry} />)}
+        </aside>
       </div>
-    </div>
+      <section className={styles.other} aria-labelledby="formation-experience">
+        <div className="wrap section" data-reveal>
+          <h2 id="formation-experience">Formations et expériences complémentaires</h2>
+          <div className={styles.otherGrid}>
+            {other.map((entry) => <Experience key={entry.id} entry={entry} />)}
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

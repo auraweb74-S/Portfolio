@@ -1,267 +1,250 @@
 import type { PortfolioImage } from './profile'
+import { technologies, type TechnologyId } from './technologies'
 
-export const categories = [
-  {
-    id: 'professional',
-    label: 'Professional Projects',
-    description: 'Des besoins clients à la mise en production et à la maintenance.',
-  },
-  {
-    id: 'engineering',
-    label: 'Software Engineering',
-    description: 'Applications, architecture, algorithmique et développement logiciel.',
-  },
-  {
-    id: 'lab',
-    label: 'Developer Lab',
-    description: 'Expérimentations et notes de terrain sur les systèmes, les réseaux et les outils de développement.',
-  },
-] as const
+import type { Category, Status } from './catalogue-options'
 
-type Category = (typeof categories)[number]['id']
+export { categories, statuses } from './catalogue-options'
 
-export const statusLabels = {
-  production: 'En production',
-  completed: 'Projet réalisé',
-  collective: 'Projet collectif',
-  ongoing: 'En cours',
-  practice: 'Pratique',
-  experiment: 'Expérimentation',
-  prototype: 'Prototype',
-} as const
+export type Artwork = 'mohair' | 'iris' | 'recipes' | 'violet' | 'ochre' | 'sage' | 'circuit' | 'network' | 'recovery' | 'dashboard' | 'nodes'
 
-type ProjectBase = {
+type ProjectTechnology = TechnologyId | { id: TechnologyId; detail?: string; scope?: 'team' }
+export type Evidence = { title: string; text: string; reference?: string }
+export type FlowNode = { title: string; detail: string }
+export type CaseFlow = {
   title: string
+  intro: string
+  nodes: readonly FlowNode[]
+  steps?: readonly (Evidence & { label: string })[]
+}
+type Screenshot = PortfolioImage & { caption: string; credit?: string }
+
+export type PublishedProject = {
   slug: string
+  title: string
   category: Category
-}
-
-export type ProjectArtwork =
-  | 'mohair' | 'fisheye' | 'recipes'
-  | 'collective' | 'in-progress' | 'linux' | 'network' | 'recovery' | 'dashboard' | 'automation'
-
-type ProjectScreenshot = PortfolioImage & {
-  thumbnail?: Omit<PortfolioImage, 'alt'>
-  caption?: string
-  credit?: { text: string; href?: `https://${string}` }
-}
-
-export type PublishedProject = ProjectBase & {
-  visibility: 'published'
-  status: keyof typeof statusLabels
-  summary: string
+  status: Status
   period?: string
-  context?: string
-  problem?: string
-  objectives?: string[]
-  technologies?: string[]
-  features?: string[]
+  year?: string
+  headline: string
+  summary: string
+  artwork: Artwork
+  caption?: string
+  technologies?: ProjectTechnology[]
   architecture?: string
-  contribution?: string
-  difficulties?: string
-  solutions?: string
-  learnings?: string[]
-  limitations?: string
-  screenshots?: ProjectScreenshot[]
+  evidence?: Evidence[]
+  limits?: string
+  flow?: CaseFlow
+  additionalFlow?: Omit<CaseFlow, 'steps'>
+  related?: string[]
+  screenshots?: Screenshot[]
   demo?: `https://${string}`
   github?: `https://${string}`
-  nextSteps?: string[]
-  // Une couverture dessinée peut accompagner une fiche sans capture.
-  artwork?: ProjectArtwork
   featured?: boolean
 }
 
-type DraftProject = ProjectBase & {
-  visibility: 'draft'
-  note: string
+export function projectTechnology(technology: ProjectTechnology) {
+  const { id, detail, scope } = typeof technology === 'string' ? { id: technology, detail: undefined, scope: undefined } : technology
+  return { id, label: detail ?? technologies[id], individual: scope !== 'team' }
 }
 
-const projects: (PublishedProject | DraftProject)[] = [
+// Seules les réalisations sélectionnées pour le portfolio alimentent les routes et le catalogue.
+export const publishedProjects: PublishedProject[] = [
   {
     title: 'Le Mohair de Champfleury',
     slug: 'mohair-de-champfleury',
-    category: 'professional',
-    visibility: 'published',
-    status: 'production',
-    period: 'Novembre 2026',
-    summary: 'Un site client pour présenter un savoir-faire artisanal, un catalogue et les rendez-vous de la saison.',
-    context: 'La cliente souhaitait présenter son activité artisanale et permettre au public de retrouver ses produits et ses prochains marchés.',
-    objectives: [
-      'Présenter l’activité et le catalogue sur mobile comme sur ordinateur.',
-      'Réunir les dates de marchés et les moyens de contact au même endroit.',
+    category: 'client', status: 'livre', period: 'Novembre 2026', year: '2026',
+    headline: 'Du catalogue à la demande de disponibilité.',
+    summary: 'Un site vitrine pour un savoir-faire artisanal, assorti d’un catalogue où préparer sa demande de commande.',
+    artwork: 'mohair', caption: 'Illustration originale · Trame du catalogue', featured: true,
+    technologies: ['nextjs', 'react', 'typescript', 'css-modules', 'seo'],
+    demo: 'https://mohair-de-champfleury.fr/',
+    architecture: 'Next.js App Router, composants React pour la sélection, données de catalogue et de marchés séparées, styles par composant. Le formulaire s’appuie sur Web3Forms et hCaptcha.',
+    flow: {
+      title: 'La commande commence par une demande',
+      intro: 'Le site aide à formuler une demande précise et garde la confirmation des disponibilités dans l’échange humain.',
+      nodes: [
+        { title: 'Catalogue', detail: 'Produits et variantes' },
+        { title: 'Sélection', detail: 'Session de navigation' },
+        { title: 'Demande', detail: 'Disponibilités à vérifier' },
+        { title: 'Confirmation', detail: 'Échange avec l’artisane' },
+      ],
+      steps: [
+        { label: 'Découvrir', title: 'De la vitrine au catalogue', text: 'Le site présente le savoir-faire, les marchés et les visites. Dans le catalogue, les fiches donnent accès aux variantes par coloris et taille selon le produit.' },
+        { label: 'Sélectionner', title: 'Préparer un récapitulatif', text: 'Chaque ligne associe un produit, un coloris, une taille et une quantité. Le visiteur peut ajuster ou retirer une variante. Un stockage de session conserve la sélection dans le même onglet et la reprend sur la page de contact.' },
+        { label: 'Transmettre', title: 'Passer de la sélection au formulaire', text: 'La sélection fournit les lignes, les sous-totaux et un total indicatif. Le motif et le message de demande sont préremplis. Le texte reste éditable. Le site conserve la sélection en cas d’erreur d’envoi et l’efface après une réponse positive.' },
+        { label: 'Confirmer', title: 'L’artisane confirme les disponibilités', text: 'La demande facilite l’échange. L’artisane confirme ensuite les références disponibles et les modalités d’achat. Le site présente des prix indicatifs et la procédure de contact.' },
+      ],
+    },
+    evidence: [
+      { title: 'Sélection et formulaire', text: 'J’ai conçu le parcours, la modélisation des variantes, la reprise de session et le passage au formulaire. Une sélection illisible repart d’un état vide.', reference: 'Sélection et contact · f4bcd5a, c461f4b, ec20d1f' },
+      { title: 'Consentement et présence locale', text: 'J’ai conditionné le chargement de la carte au consentement. Les références canoniques, le sitemap, robots et les données structurées d’entreprise locale accompagnent le référencement.', reference: 'Confidentialité et référencement · ec20d1f, 525c99e, 014ef5d' },
+      { title: 'Maintenance des contenus', text: 'L’organisation des données permet d’actualiser marchés, variantes et photos. J’ai retiré des références indisponibles et ajouté des conseils d’entretien. Les marchés sont classés selon leur date de fin.', reference: 'Mises à jour éditoriales · fe1bb2e, 3ef6c21' },
     ],
-    technologies: ['Next.js', 'React', 'TypeScript', 'CSS Modules', 'Netlify', 'Web3Forms'],
-    features: [
-      'Catalogue de produits, présentation de l’activité et galerie.',
-      'Calendrier des marchés et formulaire de contact.',
-      'Carte intégrée avec gestion du consentement.',
-      'Mise en page responsive et référencement technique.',
-    ],
-    architecture: 'Le site est développé avec Next.js et déployé sur Netlify. Web3Forms traite les demandes de contact. L’intégration cartographique se charge après consentement.',
-    contribution: 'J’ai recueilli les besoins de la cliente, conçu et développé le site, assuré sa livraison en production en novembre 2026 et pris en charge sa maintenance.',
-    learnings: ['Organiser le catalogue et les dates de marchés pour qu’ils soient faciles à retrouver sur mobile comme sur ordinateur.'],
-    demo: 'https://mohair-de-champfleury.fr',
-    artwork: 'mohair',
-    featured: true,
+    limits: 'La procédure repose sur un échange avec l’artisane. Les preuves présentées concernent le parcours, ses garde-fous et la maintenance du site.',
+    related: ['fisheye', 'les-petits-plats'],
   },
   {
     title: 'FishEye',
     slug: 'fisheye',
-    category: 'engineering',
-    visibility: 'published',
-    status: 'completed',
-    period: '2026',
-    summary: 'Des portfolios de photographes, une galerie multimédia navigable au clavier et des likes persistants.',
-    context: 'Application de galeries de photographes freelances développée dans le cadre de ma formation OpenClassrooms.',
-    problem: 'Permettre de consulter et de trier des photos et vidéos, avec des commandes utilisables au clavier et des interactions qui conservent le contexte de navigation.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Prisma', 'SQLite', 'CSS Modules'],
-    features: [
-      'Profils de photographes, galeries photo et vidéo, tri par popularité, date ou titre.',
-      'Visionneuse navigable aux flèches du clavier, fermeture avec Échap et retour du focus.',
-      'Enregistrement des likes dans SQLite et mise à jour des compteurs via une route API.',
-      'Formulaire modal de contact utilisé pour l’exercice de validation, sans envoi de courriel.',
-    ],
-    architecture: 'Le Pages Router de Next.js charge l’accueil et les profils côté serveur avec getServerSideProps. Les composants React gèrent la galerie, et une route API enregistre les likes dans SQLite via Prisma.',
-    contribution: 'J’ai travaillé sur le tri des médias, la navigation clavier de la visionneuse et la persistance des likes.',
-    learnings: ['Gérer le focus dans une fenêtre modale et relier une interaction côté client à la persistance des données.'],
-    limitations: 'Le projet pédagogique fonctionne sans authentification. Un visiteur peut ajouter plusieurs likes.',
+    category: 'formation', status: 'realise', period: 'OpenClassrooms · Novembre 2026', year: '2026',
+    headline: 'De la navigation au clavier à la persistance des likes.',
+    summary: 'Une galerie photo et vidéo par photographe, avec tri, visionneuse au clavier et compteurs de likes persistants.',
+    artwork: 'iris', caption: 'Illustration originale · Optique et cadrage', featured: true,
+    technologies: ['nextjs', 'prisma', 'sqlite', 'typescript', 'react', 'css-modules', 'api-rest', 'accessibilite'],
     github: 'https://github.com/auraweb74-S/P3-FishEye',
-    artwork: 'fisheye',
-    featured: true,
+    architecture: 'Les pages d’accueil et de profil du Pages Router chargent les données avec getServerSideProps. Prisma rassemble l’accès aux photographes et aux médias. Les profils absents donnent une réponse 404.',
+    flow: {
+      title: 'Le trajet d’un like',
+      intro: 'Le trajet documenté par le README part du contrôle de la galerie et revient au compteur après l’incrément en base.',
+      nodes: [
+        { title: 'Galerie', detail: 'Action sur un média' },
+        { title: 'Route API', detail: 'POST et validation' },
+        { title: 'Prisma et SQLite', detail: 'Incrément en base' },
+        { title: 'Retour à l’interface', detail: 'Média et total actualisés' },
+      ],
+    },
+    additionalFlow: {
+      title: 'Le chargement d’un profil dynamique',
+      intro: 'Ce schéma reprend le chargement serveur du README. L’identifiant de la route détermine quelles données Prisma charge. Un profil absent est traité par la page 404 de Next.js.',
+      nodes: [
+        { title: 'Route du profil', detail: 'Identifiant du photographe' },
+        { title: 'Rendu serveur', detail: 'getServerSideProps' },
+        { title: 'Requête Prisma', detail: 'Photographe et médias liés' },
+        { title: 'Interface', detail: 'Profil, tri et visionneuse' },
+      ],
+    },
+    evidence: [
+      { title: 'Intégration et profils dynamiques', text: 'À partir du cadre OpenClassrooms, j’ai intégré l’accueil des photographes et leurs profils avec tri par popularité, date ou titre. La visionneuse navigue dans l’ordre affiché.', reference: 'Pages d’accueil et de profil · documentation b299817' },
+      { title: 'Interaction multimédia au clavier', text: 'La visionneuse native accepte les flèches et Échap, puis rend le focus à l’élément d’origine. J’ai corrigé la gestion du focus des miniatures vidéo.', reference: 'Visionneuse et focus · 00adcea, ce73584' },
+      { title: 'Likes persistants et traitement des erreurs', text: 'J’ai relié l’action de la galerie à une route POST. Elle gère les méthodes inattendues, les identifiants invalides et les médias introuvables. Le compteur du média et celui du profil reflètent la réponse de la base.', reference: 'Flux API · a4e6a23' },
+    ],
+    limits: 'Le cadre et les médias sont pédagogiques. L’accès est anonyme, les likes peuvent être répétés et le contact reste simulé. Le README rapporte des contrôles de tri, d’API, de clavier et un contrôle AChecker.',
+    related: ['les-petits-plats', 'ohmyfood'],
   },
   {
     title: 'Les Petits Plats',
     slug: 'les-petits-plats',
-    category: 'engineering',
-    visibility: 'published',
-    status: 'completed',
-    period: '2026',
-    summary: 'Un moteur de recherche multicritère pour explorer 50 recettes en combinant texte et filtres.',
-    context: 'Projet OpenClassrooms consacré à la recherche et au filtrage de recettes.',
-    problem: 'Combiner une recherche textuelle et plusieurs filtres tout en gardant les critères disponibles cohérents avec les résultats.',
-    technologies: ['React', 'Next.js', 'TypeScript', 'CSS Modules'],
-    features: [
-      'Recherche textuelle à partir de trois caractères, insensible à la casse et aux accents.',
-      'Filtres combinables par ingrédient, appareil et ustensile.',
-      'Recalcul des filtres disponibles et du compteur, état sans résultat et pages de recettes statiques.',
-    ],
-    architecture: 'L’App Router de Next.js structure les routes. Le modèle filtre les recettes en JavaScript natif, un hook React gère les critères de recherche et les vues présentent les recettes et les filtres.',
-    contribution: 'J’ai séparé la logique de filtrage, la gestion de l’état et le rendu de l’interface.',
-    learnings: ['Garder les options de filtrage cohérentes avec les résultats quand plusieurs critères se combinent.'],
+    category: 'formation', status: 'realise', period: 'OpenClassrooms · Novembre 2026', year: '2026',
+    headline: 'Une recherche multicritère qui propose encore des choix utiles.',
+    summary: 'Moteur de recherche de recettes avec filtres combinés, suggestions recalculées et logique indépendante de l’interface.',
+    artwork: 'recipes', caption: 'Illustration originale · Recherche de recettes', featured: true,
+    technologies: ['typescript', 'react', 'nextjs', 'javascript', 'css-modules', 'performance'],
     github: 'https://github.com/auraweb74-S/P4-JS-mission-petits-plats',
-    artwork: 'recipes',
-    featured: true,
-  },
-  {
-    title: 'MyPatrimonio',
-    slug: 'mypatrimonio',
-    category: 'engineering',
-    visibility: 'published',
-    status: 'collective',
-    period: 'O’clock · 2022',
-    summary: 'Une application de gestion locative réalisée en équipe pendant la formation O’clock.',
-    context: 'Projet collaboratif de formation autour de la gestion locative, réalisé avec React et Symfony 5.4.',
-    technologies: ['React', 'Symfony 5.4'],
-    learnings: ['Travailler en équipe sur une application métier avec un front-end et un back-end distincts.'],
-    artwork: 'collective',
-  },
-  {
-    title: 'Abricot.co',
-    slug: 'abricot',
-    category: 'engineering',
-    visibility: 'published',
-    status: 'ongoing',
-    summary: 'Une application de gestion de projets et de tâches en cours de développement chez OpenClassrooms.',
-    context: 'Projet de la spécialisation Fullstack JavaScript / TypeScript.',
-    objectives: ['Concevoir une application qui organise des projets et les tâches qui leur sont associées.'],
-    artwork: 'in-progress',
-  },
-  {
-    title: 'Linux et environnement de développement',
-    slug: 'linux-environnement-developpement',
-    category: 'lab',
-    visibility: 'published',
-    status: 'practice',
-    summary: 'Configuration et entretien de mon poste de développement sous Linux Mint.',
-    context: 'Je travaille sur un Lenovo ThinkCentre sous Linux Mint. Je configure le poste et j’utilise le terminal dans mon environnement de développement.',
-    features: [
-      'Gestion des dépendances et versionnement avec Git et GitHub.',
-      'Diagnostic matériel et réseau.',
-      'Instantanés de sauvegarde du système avec Timeshift.',
+    architecture: 'Un modèle JavaScript filtre les recettes. Un hook React conserve les critères et délègue le calcul. Les vues composent la recherche, les filtres, le compteur et la grille. L’App Router génère les pages de recettes à partir des slugs.',
+    flow: {
+      title: 'Des critères aux suggestions',
+      intro: 'Dans la mission, la recherche textuelle s’active à trois caractères et s’applique au titre, à la description et aux ingrédients. Une recette doit ensuite satisfaire tous les tags actifs.',
+      nodes: [
+        { title: 'Critères', detail: 'Texte et tags' },
+        { title: 'Normalisation', detail: 'Casse, accents et espaces' },
+        { title: 'Intersection', detail: 'Résultats compatibles' },
+        { title: 'Options dérivées', detail: 'Suggestions recalculées' },
+      ],
+    },
+    evidence: [
+      { title: 'Intégration et navigation', text: 'J’ai intégré la grille, les états sans résultat et les pages de recettes. Le compteur et les suggestions reflètent la recherche actuelle, y compris quand une sélection est retirée.', reference: 'Filtres et recherche · c424ad3, 96392d4' },
+      { title: 'Refactoring modèle, hook et vues', text: 'J’ai isolé le calcul des résultats et les suggestions dérivées dans le modèle. Le hook gère les critères, et les vues affichent le résultat. Les options déjà actives sont retirées des suggestions.', reference: 'Refactoring · bfe802e, c048307' },
+      { title: 'Comparaison de comportements', text: 'Le README rapporte la comparaison de 2 926 scénarios ancien et nouveau moteur avec assistance IA, à part du dépôt, lors du refactoring. Cette vérification porte sur les comportements comparés, avec des contrôles statiques et manuels rapportés séparément.', reference: 'README, vérifications et refactoring · 3e9c2a3' },
     ],
-    technologies: ['Linux Mint', 'Git', 'GitHub', 'Timeshift'],
-    artwork: 'linux',
+    limits: 'La comparaison documentée ne fournit ni mesure de vitesse ni taux de couverture d’une suite intégrée. La démonstration du portfolio utilise ses propres recettes fictives.',
+    related: ['fisheye', 'todolist'],
   },
   {
-    title: 'Raspberry Pi et réseaux',
-    slug: 'raspberry-pi-reseaux',
-    category: 'lab',
-    visibility: 'published',
-    status: 'experiment',
-    summary: 'Premières expérimentations avec un Raspberry Pi et découverte de Tailscale.',
-    context: 'J’ai expérimenté avec un Raspberry Pi et utilisé Tailscale pour me familiariser avec les outils réseau.',
-    technologies: ['Raspberry Pi', 'Tailscale'],
-    nextSteps: ['Documenter les configurations testées et vérifier les résultats avant de les publier.'],
-    artwork: 'network',
+    title: 'MyPatrimonio', slug: 'mypatrimonio', category: 'collectif', status: 'archive', period: 'O’clock · Août–novembre 2022', year: '2022',
+    headline: 'Modéliser des données locatives et encadrer leur accès.',
+    summary: 'Une application de gestion locative réalisée en équipe pendant la formation O’clock.',
+    artwork: 'violet',
+    technologies: [{ id: 'symfony', detail: 'Symfony 5.4' }, 'php', 'doctrine', 'sql', 'api-rest', { id: 'react', scope: 'team' }, { id: 'redux', scope: 'team' }],
+    architecture: 'Le produit collectif sépare un front React et Redux d’une API Symfony et Doctrine. L’équipe a réalisé les vues de biens, crédits et locataires, ainsi que des composants de simulation. Mes contributions identifiées se situent côté back-end.',
+    flow: {
+      title: 'Du modèle relationnel à l’accès aux biens',
+      intro: 'Les livrables d’équipe couvrent les besoins du produit. Les étapes ci-dessous correspondent aux traces identifiées dans mon travail back-end.',
+      nodes: [
+        { title: 'Modèle relationnel', detail: 'MCD et dictionnaire' },
+        { title: 'Doctrine', detail: 'Entités et migration' },
+        { title: 'Contrôleur', detail: 'Liste des biens' },
+        { title: 'Autorisation', detail: 'Voter Symfony' },
+      ],
+    },
+    evidence: [
+      { title: 'Conception puis persistance', text: 'J’ai contribué au modèle relationnel et au dictionnaire des données et des routes, puis aux entités et à une migration.', reference: '9a3893a, d629a42' },
+      { title: 'Routes et contrôle d’accès', text: 'J’ai contribué à la liste des biens, à un voter et à son intégration, ainsi qu’à la redirection de confirmation. Le service de confirmation porte aussi des traces d’autres contributeurs.', reference: 'd09bbf5, 43418e1, 5df2ba5' },
+    ],
+    limits: 'Archive collective. Les dépôts sont privés. Les données, le code privé et les documents métier restent confidentiels. Le fonctionnement actuel n’a pas été vérifié.',
+    related: ['symfo-flix', 'oshop'],
   },
   {
-    title: 'Dépannage informatique',
-    slug: 'depannage-informatique',
-    category: 'lab',
-    visibility: 'published',
-    status: 'experiment',
-    summary: 'Démarrage d’un ordinateur HP depuis une clé Linux Live et vérification de l’accès aux données.',
-    context: 'J’ai préparé une clé USB bootable Linux, vérifié le démarrage sur un ordinateur HP et testé l’accès aux données depuis l’environnement Live.',
-    learnings: ['Découvrir les enjeux de sauvegarde et de chiffrement dans un contexte de dépannage.'],
-    artwork: 'recovery',
+    title: 'O’flix', slug: 'symfo-flix', category: 'formation', status: 'archive', period: 'O’clock · Juillet 2022', year: '2022',
+    headline: 'Le fil rouge de ma spécialisation Symfony.',
+    summary: 'Un catalogue de films, des avis et favoris, une API de lecture et un back-office dans un exercice Symfony.',
+    artwork: 'iris',
+    technologies: [{ id: 'symfony', detail: 'Symfony 5.4' }, 'php', 'doctrine', 'twig', 'api-rest'],
+    architecture: 'Contrôleurs front, back et API distincts, entités et requêtes Doctrine, vues Twig, formulaires, migrations et voters Symfony.',
+    evidence: [
+      { title: 'Travaux de spécialisation', text: 'Mes commits documentent des entités et requêtes Doctrine, des formulaires et des apports au back-office et aux droits utilisateurs.', reference: 'd2bf80f, 52cc281, 8af708b, 8effbda, 35eba86' },
+      { title: 'Point de départ pédagogique', text: 'L’intégration de départ et ses captures étaient fournies. L’historique identifie aussi une reprise de code formateur. Les documents de conception et fichiers de tests sont présents dans l’archive.', reference: 'README, 0ecc4f3, 35eba86' },
+    ],
+    limits: 'Archive documentée à partir du dépôt de formation. L’environnement et la suite de tests n’ont pas été relancés.',
   },
   {
-    title: 'AuraProgress',
-    slug: 'auraprogress',
-    category: 'lab',
-    visibility: 'published',
-    status: 'prototype',
-    summary: 'Un prototype de tableau de bord personnel conçu et testé avec l’assistance de l’IA.',
-    context: 'Prototype expérimenté sous Windows sur mon HP ProBook.',
-    objectives: ['Explorer l’organisation des projets, le suivi de progression, la personnalisation de l’interface et la sauvegarde locale.'],
-    contribution: 'J’ai formulé les besoins, conçu le fonctionnement, piloté l’outil d’IA, puis testé et ajusté ses propositions. L’IA a écrit l’intégralité du code de ce prototype.',
-    nextSteps: ['Vérifier dans les sources si PowerShell et WPF ont été utilisés et documenter le périmètre du prototype.'],
-    artwork: 'dashboard',
+    title: 'oShop', slug: 'oshop', category: 'formation', status: 'archive', period: 'O’clock · Mai–juin 2022', year: '2022',
+    headline: 'Des premières pages PHP à un catalogue structuré en MVC.',
+    summary: 'Un fil rouge PHP autour du catalogue de produits, du routage et de la modélisation des données.',
+    artwork: 'ochre',
+    technologies: ['php', 'sql', 'html', 'css'],
+    architecture: 'Point d’entrée public, modèles, vues et contrôleurs. La seconde étape introduit AltoRouter pour distribuer les routes des produits, catégories, utilisateurs et contenus d’accueil.',
+    evidence: [
+      { title: 'Premiers livrables de conception', text: 'Les dossiers de l’exercice conservent le modèle conceptuel, des requêtes SQL, ainsi que la documentation des routes et de l’authentification.', reference: 'Versions de formation · c027a6a, 9ba33a7' },
+    ],
+    limits: 'Certaines versions incluent des imports pédagogiques. Le panier et la commande figurent au cahier des charges. Leur réalisation complète et le fonctionnement actuel restent à établir.',
   },
   {
-    title: 'Intelligence artificielle et automatisation',
-    slug: 'ia-automatisation',
-    category: 'lab',
-    visibility: 'published',
-    status: 'practice',
-    summary: 'Développement assisté, revue de code et suivi des usages avec ChatGPT et Codex.',
-    context: 'J’utilise ChatGPT et Codex pour m’aider à développer, analyser et documenter du code. Je vérifie les propositions et je tiens un journal de mes usages.',
-    technologies: ['ChatGPT', 'Codex'],
-    nextSteps: ['Poursuivre la veille sur l’automatisation et les agents IA, et explorer les modèles locaux.'],
-    artwork: 'automation',
+    title: 'TodoList', slug: 'todolist', category: 'formation', status: 'archive', period: 'O’clock · Juin 2022', year: '2022',
+    headline: 'Faire dialoguer une interface JavaScript et une API.',
+    summary: 'Un exercice de gestion de tâches qui sépare l’interface, les catégories et les actions d’archivage de l’API Laravel.',
+    artwork: 'sage',
+    technologies: ['javascript', 'laravel', 'php', 'api-rest'],
+    architecture: 'Une API Laravel expose les tâches et catégories. L’interface JavaScript récupère les tâches actives et appelle l’API pour modifier ou archiver une tâche.',
+    evidence: [
+      { title: 'Contrat entre interface et serveur', text: 'Un wireframe, un backlog et un dictionnaire des endpoints accompagnent les travaux. Les archives de formation montrent la séparation entre les deux dépôts.', reference: 'Versions back 2906524 et front c7ba6f1' },
+    ],
+    limits: 'Le filtre d’archives est indiqué comme à faire. La présence des tests d’exemple du starter Laravel ne constitue pas un résultat de recette.',
   },
   {
-    title: 'Ancien projet WordPress',
-    slug: 'ancien-projet-wordpress',
-    category: 'professional',
-    visibility: 'draft',
-    note: 'Prototype WordPress non livré. Projet interrompu pour des raisons budgétaires. Expérience utile en matière de cadrage commercial et de sécurisation des engagements.',
+    title: 'oNews WordPress', slug: 'onews-wordpress', category: 'formation', status: 'archive', period: 'O’clock · Juin–juillet 2022', year: '2022',
+    headline: 'Transformer une intégration web en thème éditorial.',
+    summary: 'Un thème de formation WordPress, avec gabarits PHP et hooks adaptés au contenu d’un site éditorial.',
+    artwork: 'violet',
+    technologies: ['wordpress', 'php', 'html', 'css'],
+    architecture: 'Les gabarits du thème oNews s’insèrent dans WordPress 6.0. Les hooks relient le thème au cycle de rendu du CMS.',
+    evidence: [
+      { title: 'Apprentissage des gabarits et hooks', text: 'L’historique du projet de formation identifie le thème puis des modifications des gabarits et hooks. Les éléments du kit pédagogique restent rattachés à la formation.', reference: '6d891db, 65bf092, b41af45' },
+    ],
+    limits: 'Exercice de formation présenté comme archive. La diffusion du kit et le fonctionnement actuel n’ont pas été vérifiés.',
   },
   {
-    title: 'Symfo’Flix',
-    slug: 'symfo-flix',
-    category: 'engineering',
-    visibility: 'draft',
-    note: 'Revoir le projet et documenter son périmètre réel.',
+    title: 'Ohmyfood', slug: 'ohmyfood', category: 'formation', status: 'realise', period: 'OpenClassrooms · Novembre 2026', year: '2026',
+    headline: 'Construire des fiches de restaurant à partir d’un starter React.',
+    summary: 'Un exercice sur les composants, les routes dynamiques et les interactions locales dans Next.js.',
+    artwork: 'recipes',
+    technologies: ['react', 'nextjs', 'javascript', 'css-modules'],
+    architecture: 'Composant de carte React, données de restaurants, pages par slug dans l’App Router, état 404 et cœur géré localement dans le composant.',
+    evidence: [
+      { title: 'Mes ajouts au starter pédagogique', text: 'J’ai ajouté les cartes, leurs données et leur cœur interactif, les routes et les pages de restaurant, puis corrigé une double grille sur ordinateur.', reference: '0e010f0, 97200dc, 2ad008b, 1c005a4, d0eac61' },
+    ],
+    limits: 'Le starter et ses ressources viennent de la formation. L’interaction du cœur repose sur l’état local. Aucune persistance et aucun résultat de recette ou de mise en ligne ne sont revendiqués.',
   },
   {
-    title: 'Ohmyfood',
-    slug: 'ohmyfood',
-    category: 'engineering',
-    visibility: 'draft',
-    note: 'Le dépôt public contient un projet de départ Next.js avec React. Identifier les ajouts personnels avant de documenter les fonctionnalités.',
+    title: 'Abricot.co', slug: 'abricot', category: 'formation', status: 'en-cours',
+    headline: 'Un projet de formation en cours sur la gestion de tâches.',
+    summary: 'Une application de gestion de projets et de tâches en cours de développement chez OpenClassrooms.',
+    artwork: 'ochre',
+    limits: 'Les fonctionnalités et l’architecture seront détaillées à l’issue du travail en cours.',
   },
 ]
 
-// Cette liste alimente les cartes, les fiches et le sitemap.
-export const publishedProjects = projects.filter((project) => project.visibility === 'published')
+export const featuredProjects = publishedProjects.filter((project) => project.featured)
+
+export function findProject(slug: string) {
+  return publishedProjects.find((project) => project.slug === slug)
+}

@@ -5,6 +5,8 @@ import Navigation from '@/Components/Navigation/Navigation'
 import Footer from '@/Components/Footer/Footer'
 import { profile } from '@/data/profile'
 import { indexable, pageMetadata, productionUrl, siteDescription } from '@/lib/seo'
+import PageEffects from '@/Components/Portfolio/PageEffects'
+import { themeScript } from '@/lib/theme'
 import './globals.css'
 
 const inter = localFont({
@@ -26,12 +28,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={inter.variable}>
+    <html lang="fr" className={inter.variable} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
-        <a className="skip-link" href="#contenu">Aller au contenu</a>
+        <a className="skip" href="#contenu">Aller au contenu</a>
         <Navigation name={profile.name} />
         <main id="contenu" tabIndex={-1}>{children}</main>
         <Footer />
+        <PageEffects />
       </body>
     </html>
   )

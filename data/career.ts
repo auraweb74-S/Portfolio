@@ -98,3 +98,12 @@ export const certifications = [
   { name: 'Opquast', detail: '790/1000 · 2023' },
   { name: 'MOOC cybersécurité ANSSI', detail: '2023' },
 ]
+
+export const technicalMilestones = [
+  { period: 'Printemps 2022', title: 'Intégrer et dynamiser', text: 'HTML, CSS et responsive, puis PHP, formulaires, interactions JavaScript et opérations sur le DOM.', projects: [] },
+  { period: 'Mai–juin 2022', title: 'Structurer un back-end', text: 'Programmation orientée objet, SQL et PDO, architecture MVC avec oShop, puis dialogue entre API Laravel et interface JavaScript avec TodoList.', projects: ['oshop', 'todolist'] },
+  { period: 'Juin–juillet 2022', title: 'Développer un thème WordPress', text: 'Adapter des gabarits et hooks à une interface éditoriale. oNews prolonge le travail d’intégration du début de formation.', projects: ['onews-wordpress'] },
+  { period: 'Été 2022', title: 'Se spécialiser en Symfony', text: 'Doctrine, Twig, formulaires, migrations et autorisations. O’flix sert de fil rouge pour relier ces sujets.', projects: ['symfo-flix'] },
+  { period: 'Août–novembre 2022', title: 'Construire en équipe', text: 'MyPatrimonio applique la modélisation et les règles d’accès à la gestion locative.', projects: ['mypatrimonio'] },
+  { period: 'Depuis novembre 2026', title: 'Approfondir le fullstack JS/TS', text: 'React, Next.js, algorithmique, accessibilité et persistance. Le cursus OpenClassrooms niveau 6 est en cours.', projects: ['fisheye', 'les-petits-plats', 'ohmyfood'] },
+]

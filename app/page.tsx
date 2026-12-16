@@ -1,15 +1,19 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import CvDownload from '@/Components/CvDownload/CvDownload'
+import Icon from '@/Components/Portfolio/Icon'
+import Portrait from '@/Components/Portfolio/Portrait'
+import Visual from '@/Components/Portfolio/Visual'
 import ProjectCard from '@/Components/ProjectCard/ProjectCard'
-import { career } from '@/data/career'
-import { primaryTechnologies, profile } from '@/data/profile'
-import { publishedProjects } from '@/data/projects'
+import { profile } from '@/data/profile'
+import { featuredProjects } from '@/data/projects'
 import { productionUrl } from '@/lib/seo'
 import styles from './page.module.css'
 
-const featuredProjects = publishedProjects.filter((project) => project.featured)
-const careerHighlights = career.slice(0, 3)
+const capabilities = [
+  { href: '/a-propos?competence=symfony#competences', title: 'PHP et Symfony', detail: 'Modèle, API et règles métier', icon: 'layers' },
+  { href: '/a-propos?competence=typescript#competences', title: 'JavaScript et TypeScript', detail: 'Interfaces et architecture', icon: 'terminal' },
+  { href: '/parcours', title: 'Entreprise et management', detail: 'Prospection, cadrage et équipe', icon: 'people' },
+] as const
 
 export default function Home() {
   const person = {
@@ -23,92 +27,47 @@ export default function Home() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }}
-      />
-      <section className={styles.hero} aria-labelledby="identite">
-        <div className={`container ${styles.heroGrid}`}>
-          <div className={styles.heroContent}>
-            <p className={`eyebrow ${styles.availability}`}>{profile.availability}</p>
-            <h1 id="identite">{profile.name}<span aria-hidden="true">.</span></h1>
-            <p className={styles.role}>
-              Développeur Fullstack <span>JavaScript / TypeScript</span>
-            </p>
-            <p className={styles.lead}>
-              Développeur web diplômé depuis 2022, formé à PHP et Symfony, je poursuis aujourd’hui
-              ma spécialisation fullstack JavaScript et TypeScript. Mon parcours entrepreneurial et
-              mon expérience du management industriel nourrissent mon approche du développement
-              d’applications métier et de produits SaaS.
-            </p>
-            <div className="actions">
-              <Link className="button button-primary" href="/projets" prefetch={false}>
-                Voir mes réalisations <span aria-hidden="true">↗</span>
-              </Link>
-              <Link className="button" href="/contact" prefetch={false}>
-                Me contacter <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-            <div className={styles.secondaryLinks}>
-              <a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
-              <a href={profile.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></a>
-              <CvDownload className={styles.cvLink} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, '\\u003c') }} />
+      <section className={`${styles.hero} ${styles.heroAtelier} on-night`}>
+        <div className={`wrap ${styles.heroGrid}`} data-reveal data-reveal-group>
+          <div className={styles.heroCopy}>
+            <div className={styles.heroTools}><p className={styles.availability}><i aria-hidden="true" />{profile.availability}</p></div>
+            <h1>Développeur<br /> fullstack<span className="accent-dot" aria-hidden="true">.</span></h1>
+            <p className={styles.heroSpecialties}><span>PHP / Symfony</span><span>JavaScript / TypeScript</span></p>
+            <p className={styles.heroLead}>Développeur web diplômé depuis 2022, je poursuis ma spécialisation fullstack JavaScript et TypeScript. Mon parcours entrepreneurial et mon expérience du management industriel nourrissent mon approche des applications métier.</p>
+            <div className="action-row">
+              <Link prefetch={false} className="button primary" href="/projets">Explorer mes réalisations <Icon name="arrow" /></Link>
+              <Link prefetch={false} className="button" href="/parcours">Mon parcours</Link>
+              <CvDownload className="button" />
             </div>
           </div>
-
-          <figure className={`dark-surface ${styles.identityPanel}`}>
-            <Image
-              {...profile.portrait}
-              alt={profile.portrait.alt}
-              className={styles.portrait}
-              sizes="(max-width: 400px) 90vw, (max-width: 760px) 352px, (max-width: 1230px) 29vw, 368px"
-              loading="eager"
-              fetchPriority="high"
-            />
-            <figcaption className={styles.location}>
-              <span>{profile.location}</span>
-              <span lang="en">{profile.internationalTitle}</span>
-            </figcaption>
-          </figure>
+          <Portrait />
         </div>
       </section>
-
-      <section className={styles.stack} aria-labelledby="technologies">
-        <div className={`container ${styles.stackInner}`}>
-          <h2 className="eyebrow" id="technologies">Technologies principales</h2>
-          <ul role="list">
-            {primaryTechnologies.map((technology) => <li key={technology}>{technology}</li>)}
-          </ul>
+      <div className={styles.homeFacts}>
+        <div className={`wrap ${styles.factGrid}`}>
+          {capabilities.map(({ href, title, detail, icon }) => (
+            <Link prefetch={false} key={href} href={href}><span className={styles.factIcon}><Icon name={icon} /></span><span><strong>{title}</strong><small>{detail}</small></span><Icon name="diagonal" /></Link>
+          ))}
+        </div>
+      </div>
+      <section className="wrap section" data-reveal>
+        <header className="section-head">
+          <div><p className="eyebrow">Portfolio</p><h2>Réalisations choisies</h2></div>
+          <Link prefetch={false} className="text-link" href="/projets">Tout le catalogue <Icon name="arrow" /></Link>
+        </header>
+        <div className={styles.featuredGrid} data-reveal data-reveal-group>
+          {featuredProjects.map((project, index) => <ProjectCard key={project.slug} project={project} compact={index > 0} />)}
         </div>
       </section>
-
-      <section className={styles.projects} aria-labelledby="selection">
-        <div className="container">
-          <div className={styles.sectionHeader}>
-            <h2 className="section-title" id="selection">Réalisations choisies</h2>
-            <Link className="text-link" href="/projets">Toutes les réalisations <span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className={styles.projectGrid}>
-            {featuredProjects.map((project) => <ProjectCard key={project.slug} project={project} showCategory />)}
-          </div>
-        </div>
-      </section>
-
-      <section className={`dark-surface ${styles.career}`} aria-labelledby="apercu-parcours">
-        <div className={`container ${styles.careerGrid}`}>
+      <section className={`on-night ${styles.homeLab}`}>
+        <div className={`wrap ${styles.homeLabGrid}`} data-reveal>
           <div>
-            <h2 id="apercu-parcours" className="section-title">Mon parcours</h2>
-            <p>Du management industriel au développement web, en passant par le freelance et la relation client.</p>
-            <Link className="text-link" href="/parcours">Voir le parcours <span aria-hidden="true">↗</span></Link>
+            <p className="eyebrow">Systèmes et expérimentation</p><h2>Le Developer Lab</h2>
+            <p>Un espace pour documenter mon poste de développement, des essais réseau et mes méthodes de vérification.</p>
+            <Link prefetch={false} href="/developer-lab" className="button">Explorer le Lab <Icon name="arrow" /></Link>
           </div>
-          <ul className={styles.careerList} role="list">
-            {careerHighlights.map(({ id, period, organization, role, highlight }) => (
-              <li key={id}>
-                <span>{period}</span>
-                <div><strong>{highlight ?? role}</strong><p>{organization}</p></div>
-              </li>
-            ))}
-          </ul>
+          <Visual artwork="circuit" title="Environnement Linux" />
         </div>
       </section>
     </>

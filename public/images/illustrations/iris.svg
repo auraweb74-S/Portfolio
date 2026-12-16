@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="350" viewBox="0 0 640 350" fill="none">
+  <rect width="640" height="350" fill="#193449"/>
+  <style>.art-line,.art-dim{stroke:#97e5df}.art-dim{opacity:.43}.art-fill{fill:#97e5df}.art-bright{stroke:#e1fbf3}</style>
+  <g class="art-dim" stroke-width="1"><path d="M0 175H640M320 0v350M0 55h640M0 295h640"/><circle cx="320" cy="175" r="54"/><circle cx="320" cy="175" r="80"/><circle cx="320" cy="175" r="119"/><circle cx="320" cy="175" r="158"/><circle cx="320" cy="175" r="197"/></g>
+      <circle class="art-fill" opacity=".3" cx="320" cy="175" r="78"/>
+      <circle class="art-line" cx="320" cy="175" r="115" stroke-width="2.5" stroke-dasharray="550 174" transform="rotate(-40 320 175)"/>
+      <circle class="art-line" cx="320" cy="175" r="54" stroke-width="2"/>
+      <circle class="art-fill" cx="320" cy="175" r="10"/><circle class="art-fill" cx="424" cy="225" r="5"/>
+      <path class="art-bright" stroke-width="3" d="M83 94V67h27m447 0h27v27M83 257v27h27m447 0h27v-27"/>
+</svg>
