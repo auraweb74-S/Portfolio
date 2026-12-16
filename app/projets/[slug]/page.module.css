@@ -4,7 +4,7 @@
 .caseHero .backLink { margin-bottom: .95rem; }
 .caseHero :global(.eyebrow) { color: var(--warm-ink); }
 .caseHero .caseLead { margin: .85rem 0 .45rem; font-size: clamp(1.15rem,2.5vw,1.8rem); font-weight: 680; letter-spacing: -.04em; }
-.caseHero :global(.button) { margin-top: 1.25rem; }
+.caseActions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; margin-top: 1.25rem; }
 .caseHero [data-visual] { aspect-ratio: 1.28; border-radius: var(--radius); }
 .flowSection :global(.section-head) { margin-bottom: .7rem; }
 .flowCard { margin-top: 1.65rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -56,8 +56,12 @@
 .evidenceAside:only-child { grid-column: 1 / -1; max-width: 46rem; }
 .additionalFlow { margin-top: 2rem; }
 .catalogueGrid, .gallery { display: grid; gap: 1rem; }
-.gallery { margin-top: 1.15rem; grid-template-columns: repeat(auto-fit,minmax(min(100%, 22rem),1fr)); }
-.gallery [data-visual] { border-radius: var(--radius); }
+.galleryGroup { margin-top: clamp(1.4rem, 3vw, 2.4rem); }
+.gallery { margin-top: .85rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.gallery [data-visual] { border: 1px solid var(--line); border-radius: var(--radius); }
+@media (max-width: 800px) {
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+}
 .recipeDemo { padding-top: 0; }
 .recipeControls, .recipeGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .75rem; }
 .recipeControls { margin-top: 1.15rem; padding: 1rem; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); }
@@ -69,3 +73,19 @@
 .recipeGrid li { padding: .85rem; border: 1px solid var(--line); border-radius: var(--small-radius); background: var(--surface); }
 .recipeGrid h3 { font-size: 1.15rem; }
 .recipeGrid p, .recipeGrid small { margin-top: .3rem; color: var(--muted); }
+
+.projectPhases { padding-top: 0; }
+.phaseList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem 1.45rem;
+  margin-block: 1.45rem 0;
+  padding-inline-start: 1.5rem;
+}
+.phaseList li { padding: .8rem .35rem .45rem; border-top: 1px solid var(--line); }
+.phaseList li::marker { color: var(--accent); font-weight: 700; }
+.phaseList h3, .designComparison h3 { font-size: clamp(1.05rem, 2vw, 1.35rem); }
+.phaseList p { margin-top: .48rem; color: var(--muted); }
+.designComparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.designComparison [data-visual] { margin-top: .6rem; border-radius: var(--radius); }
+.flowDiagram small { font-size: .85rem; overflow-wrap: anywhere; }

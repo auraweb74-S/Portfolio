@@ -1,4 +1,4 @@
-import type { PortfolioImage } from './profile'
+import { projectCaptures, type Screenshot, type ScreenshotGroup } from './project-captures'
 import { technologies, type TechnologyId } from './technologies'
 
 import type { Category, Status } from './catalogue-options'
@@ -16,7 +16,7 @@ export type CaseFlow = {
   nodes: readonly FlowNode[]
   steps?: readonly (Evidence & { label: string })[]
 }
-type Screenshot = PortfolioImage & { caption: string; credit?: string }
+type DesignComparison = { wireframe: Screenshot; mockup: Screenshot; final: Screenshot }
 
 export type PublishedProject = {
   slug: string
@@ -36,7 +36,10 @@ export type PublishedProject = {
   flow?: CaseFlow
   additionalFlow?: Omit<CaseFlow, 'steps'>
   related?: string[]
-  screenshots?: Screenshot[]
+  projectPhases?: Evidence[]
+  designComparison?: DesignComparison
+  screenshots?: ScreenshotGroup[]
+  cardImage?: Screenshot
   demo?: `https://${string}`
   github?: `https://${string}`
   featured?: boolean
@@ -52,11 +55,12 @@ export const publishedProjects: PublishedProject[] = [
   {
     title: 'Le Mohair de Champfleury',
     slug: 'mohair-de-champfleury',
+    ...projectCaptures['mohair-de-champfleury'],
     category: 'client', status: 'livre', period: 'Novembre 2026', year: '2026',
     headline: 'Du catalogue à la demande de disponibilité.',
     summary: 'Un site vitrine pour un savoir-faire artisanal, assorti d’un catalogue où préparer sa demande de commande.',
     artwork: 'mohair', caption: 'Illustration originale · Trame du catalogue', featured: true,
-    technologies: ['nextjs', 'react', 'typescript', 'css-modules', 'seo'],
+    technologies: ['nextjs', 'react', 'typescript', 'css-modules', 'seo', 'figma', 'wireframing', 'prototypage', 'maquettes-haute-fidelite', 'ux-ui'],
     demo: 'https://mohair-de-champfleury.fr/',
     architecture: 'Next.js App Router, composants React pour la sélection, données de catalogue et de marchés séparées, styles par composant. Le formulaire s’appuie sur Web3Forms et hCaptcha.',
     flow: {
@@ -75,6 +79,17 @@ export const publishedProjects: PublishedProject[] = [
         { label: 'Confirmer', title: 'L’artisane confirme les disponibilités', text: 'La demande facilite l’échange. L’artisane confirme ensuite les références disponibles et les modalités d’achat. Le site présente des prix indicatifs et la procédure de contact.' },
       ],
     },
+    projectPhases: [
+      { title: 'Recueil et analyse des besoins', text: 'J’ai défini ce que le site devait rendre accessible : le savoir-faire, les produits, les marchés et les informations de visite.' },
+      { title: 'Contraintes métier', text: 'La disponibilité dépend des variantes. Le site facilite une demande que l’artisane peut confirmer en fonction des articles disponibles.' },
+      { title: 'Parcours utilisateur', text: 'J’ai relié la découverte du catalogue au choix des articles, puis au formulaire de demande.' },
+      { title: 'Wireframes', text: 'J’ai commencé sous Figma par des wireframes pour structurer les écrans et le passage du catalogue à la prise de contact.' },
+      { title: 'Maquettes haute fidélité', text: 'J’ai poursuivi sous Figma avec la conception visuelle des interfaces et la déclinaison des écrans.' },
+      { title: 'Développement et intégration', text: 'J’ai intégré la vitrine et le catalogue, les variantes et quantités, la sélection de session, son total indicatif et la reprise de son contenu dans le formulaire.' },
+      { title: 'Vérifications fonctionnelles et responsive', text: 'Les vérifications ont porté sur la sélection, la demande préremplie et le comportement de la mise en page sur des écrans de tailles différentes.' },
+      { title: 'Mise en ligne', text: 'Le site livré en novembre 2026 réunit la vitrine, le catalogue, les marchés et le parcours de demande. Le référencement technique accompagne sa publication.' },
+      { title: 'Maintenance et évolutions', text: 'J’ai actualisé le catalogue et les contenus saisonniers, retiré des références indisponibles et ajouté des conseils d’entretien.' },
+    ],
     evidence: [
       { title: 'Sélection et formulaire', text: 'J’ai conçu le parcours, la modélisation des variantes, la reprise de session et le passage au formulaire. Une sélection illisible repart d’un état vide.', reference: 'Sélection et contact · f4bcd5a, c461f4b, ec20d1f' },
       { title: 'Consentement et présence locale', text: 'J’ai conditionné le chargement de la carte au consentement. Les références canoniques, le sitemap, robots et les données structurées d’entreprise locale accompagnent le référencement.', reference: 'Confidentialité et référencement · ec20d1f, 525c99e, 014ef5d' },
@@ -86,6 +101,7 @@ export const publishedProjects: PublishedProject[] = [
   {
     title: 'FishEye',
     slug: 'fisheye',
+    ...projectCaptures['fisheye'],
     category: 'formation', status: 'realise', period: 'OpenClassrooms · Novembre 2026', year: '2026',
     headline: 'De la navigation au clavier à la persistance des likes.',
     summary: 'Une galerie photo et vidéo par photographe, avec tri, visionneuse au clavier et compteurs de likes persistants.',
@@ -124,6 +140,7 @@ export const publishedProjects: PublishedProject[] = [
   {
     title: 'Les Petits Plats',
     slug: 'les-petits-plats',
+    ...projectCaptures['les-petits-plats'],
     category: 'formation', status: 'realise', period: 'OpenClassrooms · Novembre 2026', year: '2026',
     headline: 'Une recherche multicritère qui propose encore des choix utiles.',
     summary: 'Moteur de recherche de recettes avec filtres combinés, suggestions recalculées et logique indépendante de l’interface.',

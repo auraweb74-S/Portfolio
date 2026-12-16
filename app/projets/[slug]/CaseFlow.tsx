@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
+import VisualZoom from '@/Components/Portfolio/VisualZoom'
 import type { CaseFlow as Flow } from '@/data/projects'
 import styles from './page.module.css'
 
@@ -18,14 +19,23 @@ function Diagram({ nodes, current }: { nodes: Flow['nodes']; current?: number })
   )
 }
 
-export default function CaseFlow({ nodes, steps }: Pick<Flow, 'nodes' | 'steps'>) {
+function FlowDiagram({ nodes, current, title }: { nodes: Flow['nodes']; current?: number; title: string }) {
+  return (
+    <>
+      <Diagram nodes={nodes} current={current} />
+      <VisualZoom title={title}><Diagram nodes={nodes} current={current} /></VisualZoom>
+    </>
+  )
+}
+
+export default function CaseFlow({ nodes, steps, title }: Pick<Flow, 'nodes' | 'steps' | 'title'>) {
   const enhanced = useSyncExternalStore(subscribe, () => true, () => false)
   const [selected, setSelected] = useState(0)
   const prefix = useId()
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
 
   if (!steps?.length) {
-    return <div className={`${styles.flowCard} ${styles.flowPanel}`}><Diagram nodes={nodes} /></div>
+    return <div className={`${styles.flowCard} ${styles.flowPanel}`}><FlowDiagram nodes={nodes} title={title} /></div>
   }
 
   function handleKeys(event: KeyboardEvent, position: number, count: number) {
@@ -63,7 +73,7 @@ export default function CaseFlow({ nodes, steps }: Pick<Flow, 'nodes' | 'steps'>
           <div className={styles.flowCopy}>
             <h3>{title}</h3><p>{text}</p>{reference && <p className={styles.flowSource}>{reference}</p>}
           </div>
-          {enhanced && <Diagram nodes={nodes} current={index} />}
+          {enhanced && <FlowDiagram nodes={nodes} current={index} title={title} />}
         </section>
       ))}
       {!enhanced && <div className={styles.flowPanel}><Diagram nodes={nodes} /></div>}

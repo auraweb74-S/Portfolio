@@ -19,7 +19,7 @@ export default function DeveloperLab() {
           <div>
             <p className="eyebrow">Systèmes, réseau et expérimentation</p>
             <h1>Developer<br /> Lab<span className="accent-dot" aria-hidden="true">.</span></h1>
-            <p>Un carnet de pratique pour garder la trace d’un essai, d’une observation et de ce qu’il reste à vérifier.</p>
+            <p>J’y présente les outils que j’explore, ma démarche de dépannage et la façon dont je vérifie mes essais.</p>
           </div>
           <figure className={styles.labBanner}><ArtworkImage artwork="network" /><figcaption>Illustration réseau</figcaption></figure>
         </div>
@@ -34,8 +34,8 @@ export default function DeveloperLab() {
                 <h2>{title}</h2><p>{summary}</p>
                 {commands && <div className={styles.commandBlock}><p>Commandes de relevé</p><pre><code>{commands}</code></pre></div>}
                 <details>
-                  <summary>Observations et perspectives</summary>
-                  <p>{observations}</p><p className={styles.labNeed}><strong>À approfondir.</strong> {perspective}</p>
+                  <summary>{perspective ? 'Démarche et perspectives' : 'Démarche et observations'}</summary>
+                  <p>{observations}</p>{perspective && <p>{perspective}</p>}
                 </details>
                 {project && <Link prefetch={false} className="small-link" href={`/projets/${project.slug}`}>{project.label} <Icon name="arrow" /></Link>}
               </div>

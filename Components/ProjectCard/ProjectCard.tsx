@@ -4,11 +4,18 @@ import Visual from '@/Components/Portfolio/Visual'
 import { categories, projectTechnology, statuses, type PublishedProject } from '@/data/projects'
 import styles from './ProjectCard.module.css'
 
-export default function ProjectCard({ project, compact = false }: { project: PublishedProject; compact?: boolean }) {
-  const screenshot = project.screenshots?.[0]
+export default function ProjectCard({ project, compact = false, sizes }: {
+  project: PublishedProject
+  compact?: boolean
+  sizes?: string
+}) {
+  const screenshot = project.cardImage ?? project.screenshots?.[0]?.images[0]
+  const imageSizes = sizes ?? (compact
+    ? '(max-width: 720px) 35vw, (max-width: 1380px) 20vw, 248px'
+    : '(max-width: 480px) 90vw, (max-width: 930px) 45vw, (max-width: 1380px) 31vw, 404px')
   return (
     <article className={`${styles.projectCard}${compact ? ` ${styles.compact}` : ''}`}>
-      <Visual artwork={project.artwork} image={screenshot} title={project.title} caption={screenshot?.caption} />
+      <Visual artwork={project.artwork} image={screenshot} title={project.title} caption={screenshot?.caption} sizes={imageSizes} zoomable={false} />
       <div className={styles.projectCopy}>
         <div className={styles.projectMeta}>
           <span>{categories[project.category]} · {project.year ?? statuses[project.status]}</span>

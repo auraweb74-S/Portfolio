@@ -2,7 +2,7 @@
 .art { width: 100%; height: 100%; object-fit: cover; }
 .visual .zoom { position: absolute; top: .6rem; right: .6rem; z-index: 1; width: 2.75rem; min-height: 2.75rem; border-color: #d8e6e9; background: #f8fbfb; color: #17364b; }
 .visual .zoom:hover { background: var(--glacier); color: var(--night); }
-.visualCaption { position: absolute; z-index: 1; inset: auto auto .48rem .6rem; padding: .17rem .42rem; border-radius: .28rem; background: #0d1729; color: #eef7fa; font-size: .66rem; font-weight: 570; pointer-events: none; }
+.visualCaption { position: absolute; z-index: 1; inset: auto auto .48rem .6rem; padding: .17rem .42rem; border-radius: .28rem; background: #0d1729; color: #eef7fa; font-size: .75rem; font-weight: 570; pointer-events: none; }
 
 .previewDialog { width: min(calc(100vw - 2rem), 51rem); max-height: 88dvh; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); background: var(--surface); box-shadow: 0 1.2rem 5rem #09162680; }
 .previewDialog::backdrop { background: #091626bc; }
@@ -12,3 +12,12 @@
 .dialogClose { flex-shrink: 0; font-size: 1.5rem; line-height: 1; }
 .dialogContent .art { max-height: 65dvh; height: auto; object-fit: contain; border-radius: .6rem; }
 .dialogCaption { margin-top: .48rem; color: var(--muted); }
+
+.visual[data-capture] { background: var(--paper); }
+.visual[data-capture] .art { object-fit: contain; }
+.imageDialog { width: min(calc(100vw - 2rem), 75rem); }
+.detail { background: var(--paper); aspect-ratio: auto; }
+.detail .art { height: auto; aspect-ratio: 1.45; object-fit: contain; }
+.detail .visualCaption { position: static; padding: .7rem .85rem; border-radius: 0; font-size: .9rem; }
+.visualCredit { display: block; margin-top: .25rem; color: #b9c9dc; font-size: .82rem; }
+.diagramZoom { margin-inline-start: auto; }

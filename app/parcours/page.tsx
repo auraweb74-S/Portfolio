@@ -12,16 +12,18 @@ export const metadata = pageMetadata(
   '/parcours',
 )
 
+const current = career.find(({ id }) => id === 'openclassrooms')!
 const highlights = ['lactalis', 'aura-web', 'oclock']
 const featured = highlights.map((key) => career.find(({ id }) => id === key)!)
-const other = career.filter(({ id }) => !highlights.includes(id))
+const other = career.filter(({ id }) => id !== current.id && !highlights.includes(id))
 
 function Experience({ entry }: { entry: (typeof career)[number] }) {
   const { id, period, organization, role, highlight, status, description, details } = entry
+  const Heading = id === 'openclassrooms' ? 'h2' : 'h3'
   return (
-    <article id={id} className={`${styles.experience} ${id === 'lactalis' ? 'on-night' : id === 'aura-web' ? styles.warmCard : styles.surfaceCard}`}>
+    <article id={id} className={`${styles.experience} ${id === 'openclassrooms' ? `on-night ${styles.currentStudy}` : id === 'aura-web' ? styles.warmCard : styles.surfaceCard}`}>
       <p className="eyebrow">{period} · {organization}</p>
-      <h3>{role}</h3>
+      <Heading>{role}</Heading>
       {highlight && <p className={styles.highlight}>{highlight}</p>}
       {status && <p className={styles.status}>{status}</p>}
       <p>{description}</p>
@@ -42,7 +44,7 @@ export default function CareerPage() {
       <header className={`subhero ${styles.careerHero}`}>
         <div className="wrap" data-reveal>
           <p className="eyebrow">Parcours professionnel et formation</p><h1>Parcours<span className="accent-dot" aria-hidden="true">.</span></h1>
-          <p>Du management industriel au développement logiciel. J’ai appris à analyser un besoin, à structurer une solution et à travailler avec des interlocuteurs aux attentes différentes.</p>
+          <p>Je me spécialise en développement fullstack chez OpenClassrooms. Mon expérience du développement web, de la relation client et du management industriel nourrit mon approche des applications métier.</p>
           <div className="action-row">
             <Link prefetch={false} className="button primary" href="/a-propos#competences">Explorer les compétences <Icon name="arrow" /></Link>
             <CvDownload className="button" />
@@ -50,7 +52,8 @@ export default function CareerPage() {
         </div>
       </header>
       <div className={`wrap section ${styles.careerLayout}`}>
-        <section aria-labelledby="chronologie" data-reveal>
+        <Experience entry={current} />
+        <section className={styles.careerTimeline} aria-labelledby="chronologie" data-reveal>
           <p className="eyebrow">Formation et pratique</p><h2 id="chronologie">La progression technique</h2>
           <ol className={styles.timeline} role="list">
             {technicalMilestones.map(({ period, title, text, projects }) => (

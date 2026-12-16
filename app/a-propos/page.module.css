@@ -1,10 +1,10 @@
-.aboutEdition h1 { font-family: var(--display-serif); font-weight: 500; letter-spacing: -.085em; line-height: .87; }
+.aboutEdition h1 { font-family: var(--display-serif); font-weight: 500; letter-spacing: -.075em; line-height: 1.04; margin-block-start: .13em; }
 .aboutEditionGrid { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.2fr); gap: clamp(1.5rem,7vw,6.3rem); align-items: center; padding-block: clamp(2.4rem,5vw,4.9rem); }
 .aboutEdition [data-portrait] { width: min(100%, 24rem); border-radius: .15rem; justify-self: start; box-shadow: .8rem .8rem 0 #dabf9d80; }
 .aboutEdition h1 { font-size: clamp(4rem,9vw,8.5rem); }
 .aboutEditionCopy .editorialLine { margin: 1rem 0 .55rem; color: var(--ink); font-family: var(--display-serif); font-size: clamp(1.45rem, 3.2vw, 2.7rem); line-height: 1.1; }
 .aboutEditionCopy > p:not(.editorialLine) { max-width: 52ch; color: var(--muted); }
-.aboutLang { margin-top: 1.05rem; font-size: .82rem; font-weight: 650; }
+.aboutLang { margin-top: 1.05rem; font-size: .875rem; font-weight: 650; }
 .skillControls { display: grid; gap: 1rem; }
 .skillGroup { min-width: 0; margin: 0; padding: .6rem .8rem .85rem; border: 1px solid var(--line); border-radius: var(--small-radius); background: var(--surface); }
 .skillGroup legend { padding: 0 .25rem; font-weight: 700; font-size: .9rem; }
@@ -18,7 +18,7 @@
 .skillProjects { display: grid; gap: .52rem; margin: 1rem 0 .65rem; padding: 0; list-style: none; }
 .skillProjectButton { display: flex; align-items: center; gap: .74rem; min-height: 3.55rem; padding: .58rem .7rem; width: 100%; text-align: left; text-decoration: none; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .54rem; }
 .skillProjectButton:hover { border-color: var(--accent); }
-.skillProjectButton small { display: block; margin-top: .14rem; color: var(--muted); font-size: .82rem; line-height: 1.35; }
+.skillProjectButton small { display: block; margin-top: .14rem; color: var(--muted); font-size: .875rem; line-height: 1.35; }
 .skillProjectButton svg { margin-left: auto; color: var(--accent); }
 .projectSwatch { display: block; width: .53rem; align-self: stretch; flex-shrink: 0; border-radius: .2rem; background: var(--turquoise); }
 .swatchMohair, .swatchOchre { background: #b4835a; }
@@ -26,7 +26,7 @@
 .swatchRecipes { background: #a68635; }
 .swatchViolet { background: #847497; }
 .swatchSage { background: #759e78; }
-.skillsEdition .skillControls { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem; }
+.skillsEdition .skillControls { grid-template-columns: repeat(4,minmax(0,1fr)); gap: .9rem; }
 .skillsEdition .skillEvidence { margin-top: 1.2rem; border-left: .35rem solid var(--accent); }
 .skillsEdition .skillProjects { grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
 .skillsEdition .skillProjectButton { height: 100%; }
@@ -35,6 +35,10 @@
 .methodGrid p:not(:global(.eyebrow)) { max-width: 60ch; color: var(--muted); }
 .methodGrid p + p { margin-top: .6rem; }
 .methodGrid :global(.text-link) { margin-top: .65rem; }
+
+@media (max-width: 1080px) {
+  .skillsEdition .skillControls { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
 
 @media (max-width: 720px) {
   .aboutEditionGrid, .methodGrid { grid-template-columns: 1fr; }

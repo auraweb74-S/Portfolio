@@ -1,6 +1,14 @@
 import { technologies, type TechnologyId } from './technologies'
 
 const competencies = {
+  vue: 'J’ai utilisé Vue.js lors de pratiques antérieures en développement d’interfaces.',
+  vite: 'J’ai utilisé Vite lors de pratiques antérieures de développement front-end.',
+  laravel: 'Dans TodoList, j’ai travaillé avec une API Laravel qui expose les tâches et les catégories.',
+  figma: 'Pour le Mohair de Champfleury, j’ai conçu les écrans sous Figma, du wireframe à la maquette finale.',
+  wireframing: 'J’ai structuré le parcours du Mohair sur des wireframes avant de travailler les détails visuels.',
+  prototypage: 'Sur le Mohair, j’ai donné forme au parcours du catalogue et de la demande de disponibilité avant son intégration.',
+  'maquettes-haute-fidelite': 'J’ai décliné les wireframes du Mohair en maquettes haute fidélité sous Figma.',
+  'ux-ui': 'J’ai conçu les interfaces du Mohair autour de la découverte du catalogue et de la confirmation des disponibilités.',
   react: 'Structurer les composants et rendre visibles les états de l’interface.',
   nextjs: 'Choisir le rendu et le routage selon le projet, du profil dynamique à la fiche générée par slug.',
   typescript: 'Décrire les modèles de données et les interactions qui les manipulent.',
@@ -18,8 +26,9 @@ const competencies = {
 
 type SkillId = keyof typeof competencies
 const groups: { title: string; ids: SkillId[] }[] = [
-  { title: 'Interfaces', ids: ['react', 'nextjs', 'typescript', 'javascript'] },
-  { title: 'Serveur et données', ids: ['php', 'symfony', 'doctrine', 'prisma', 'api-rest'] },
+  { title: 'Interfaces', ids: ['react', 'nextjs', 'typescript', 'javascript', 'vue', 'vite'] },
+  { title: 'Serveur et données', ids: ['php', 'symfony', 'doctrine', 'prisma', 'api-rest', 'laravel'] },
+  { title: 'Conception d’interfaces', ids: ['figma', 'wireframing', 'prototypage', 'maquettes-haute-fidelite', 'ux-ui'] },
   { title: 'Qualité et méthodes', ids: ['accessibilite', 'css-modules', 'wordpress', 'seo'] },
 ]
 

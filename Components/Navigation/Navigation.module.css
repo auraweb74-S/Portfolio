@@ -6,8 +6,18 @@
 .siteNav a { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .11rem; color: var(--muted); white-space: nowrap; font-size: .89rem; font-weight: 620; text-decoration: none; }
 .siteNav a:hover, .siteNav a[aria-current="page"] { color: var(--ink); }
 .siteNav a[aria-current="page"]:not(.navContact)::after { content: ''; position: absolute; inset: auto .1rem .27rem; height: 2px; background: var(--accent); }
-.siteNav .navContact { gap: .55rem; padding-inline: .86rem; border: 1px solid var(--line-strong); border-radius: var(--small-radius); color: var(--ink); }
-.navContact:hover, .navContact[aria-current="page"] { background: var(--ink); color: var(--surface) !important; }
+.siteNav .navContact {
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  padding-inline: .85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--small-radius);
+  color: var(--ink);
+  line-height: 1.2;
+}
+.siteNav .navContact svg { width: .9rem; height: .9rem; }
+.siteNav .navContact:hover, .siteNav .navContact[aria-current="page"] { background: var(--ink); color: var(--surface); }
 .themeButton[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .headerInner .menuButton { display: none; }
 
@@ -28,7 +38,7 @@
   .menuButton[aria-expanded="true"] + .siteNav { display: grid; gap: .1rem; }
   .siteNav a { min-height: 2.8rem; border-bottom: 1px solid var(--line); color: var(--ink); padding: 0 .3rem; }
   .siteNav a[aria-current="page"]:not(.navContact)::after { inset-inline: .3rem auto; width: 1.4rem; }
-  .siteNav .navContact { margin-top: .35rem; }
+  .siteNav .navContact { justify-content: space-between; margin-top: .35rem; }
 }
 
 @media (max-width: 480px) {

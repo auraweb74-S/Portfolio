@@ -33,9 +33,10 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params
   const project = getProject(slug)
-  const { title, headline, summary, category, status, period, artwork, caption, demo, github, flow, additionalFlow, evidence, architecture, limits, screenshots } = project
+  const { title, headline, summary, category, status, period, artwork, caption, demo, github, flow, additionalFlow, evidence, architecture, limits, screenshots, projectPhases, designComparison } = project
   const related = project.related?.map(findProject).filter((entry) => entry !== undefined)
   const stack = project.technologies?.map(projectTechnology)
+  const hasScreenshots = Boolean(screenshots?.length)
 
   return (
     <article>
@@ -46,8 +47,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <p className="eyebrow">{categories[category]} · {period ?? statuses[status]}{status === 'archive' && ' · Archive'}</p>
             <h1>{title}<span className="accent-dot" aria-hidden="true">.</span></h1>
             <p className={styles.caseLead}>{headline}</p><p>{summary}</p>
-            {demo && <a className="button primary" href={demo}>Voir le site public <Icon name="diagonal" /></a>}
-            {github && <a className="button primary" href={github}>Consulter le dépôt public <Icon name="diagonal" /></a>}
+            {(demo || github || hasScreenshots) && (
+              <div className={styles.caseActions}>
+                {demo && <a className="button primary" href={demo}>Voir le site public <Icon name="diagonal" /></a>}
+                {github && <a className="button primary" href={github}>Consulter le dépôt public <Icon name="diagonal" /></a>}
+                {hasScreenshots && <a className="text-link" href="#captures">Voir les captures du projet <span aria-hidden="true">↓</span></a>}
+              </div>
+            )}
           </div>
           <Visual artwork={artwork} title={title} caption={caption} />
         </div>
@@ -57,14 +63,42 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <section className={`wrap section ${styles.flowSection}`} data-reveal>
           <header className="section-head"><div><p className="eyebrow">Choix techniques et métier</p><h2>{flow.title}</h2></div></header>
           <p className="section-intro">{flow.intro}</p>
-          <CaseFlow nodes={flow.nodes} steps={flow.steps} />
+          <CaseFlow title={flow.title} nodes={flow.nodes} steps={flow.steps} />
           {additionalFlow && (
             <section className={styles.additionalFlow}>
               <h3>{additionalFlow.title}</h3>
               <p className="section-intro">{additionalFlow.intro}</p>
-              <CaseFlow nodes={additionalFlow.nodes} />
+              <CaseFlow title={additionalFlow.title} nodes={additionalFlow.nodes} />
             </section>
           )}
+        </section>
+      )}
+
+      {projectPhases && (
+        <section className={`wrap section ${styles.projectPhases}`} data-reveal>
+          <p className="eyebrow">Conception et suivi</p>
+          <h2>Du besoin à la mise en ligne</h2>
+          <ol className={styles.phaseList}>
+            {projectPhases.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
+          </ol>
+        </section>
+      )}
+
+      {designComparison && (
+        <section className="wrap section" data-reveal>
+          <h2>Du wireframe au site développé</h2>
+          <div className={styles.designComparison}>
+            {([
+              ['Wireframe original', designComparison.wireframe],
+              ['Maquette Figma haute fidélité', designComparison.mockup],
+              ['Interface développée', designComparison.final],
+            ] as const).map(([label, image]) => (
+              <div key={label}>
+                <h3>{label}</h3>
+                <Visual artwork={artwork} image={image} title={label} caption={image.caption} credit={image.credit} detail />
+              </div>
+            ))}
+          </div>
         </section>
       )}
 
@@ -95,14 +129,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
       )}
 
-      {!!screenshots?.length && (
-        <section className="wrap section" data-reveal>
-          <h2>Captures du projet</h2>
-          <div className={styles.gallery}>
-            {screenshots.map((image) => (
-              <Visual key={image.src} artwork={artwork} image={image} title={title} caption={image.credit ? `${image.caption} · ${image.credit}` : image.caption} />
-            ))}
-          </div>
+      {hasScreenshots && (
+        <section className="wrap section" id="captures" aria-labelledby="titre-captures" data-reveal>
+          <h2 id="titre-captures">Captures du projet</h2>
+          {screenshots?.map(({ title, images }) => (
+            <div className={styles.galleryGroup} key={title}>
+              <h3>{title}</h3>
+              <div className={styles.gallery}>
+                {images.map((image) => (
+                  <Visual key={image.src} artwork={artwork} image={image} title={image.caption}
+                    caption={image.caption} credit={image.credit} detail
+                    sizes="(max-width: 800px) 90vw, (max-width: 1380px) 44vw, 612px" />
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
       )}
 

@@ -1,14 +1,15 @@
 .careerHero { background: var(--warm); }
-.careerLayout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.72fr); gap: clamp(1.6rem,6vw,5.25rem); }
+.careerLayout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,.72fr); grid-template-areas: "timeline current" "timeline aside"; grid-template-rows: auto 1fr; gap: .9rem clamp(1.6rem,6vw,5.25rem); align-items: start; }
 .timeline { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1px solid var(--line); }
 .timeline li { display: grid; grid-template-columns: minmax(6rem,.38fr) minmax(0,1fr); gap: .55rem 1.25rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
 .timelineTime { color: var(--accent); font-size: .84rem; font-weight: 740; line-height: 1.4; }
 .timeline h3 { font-size: 1.39rem; }
 .timeline p { margin-top: .45rem; color: var(--muted); }
 .timelineLinks { display: flex; flex-wrap: wrap; gap: .2rem .85rem; margin-top: .25rem; }
-.careerAside { display: grid; align-content: start; gap: .85rem; }
+.careerTimeline { grid-area: timeline; }
+.careerAside { grid-area: aside; display: grid; align-content: start; gap: .85rem; }
 .experience { padding: clamp(1.05rem,2.8vw,1.7rem); border: 1px solid var(--line); border-radius: var(--radius); }
-.experience h3 { margin: .6rem 0 .55rem; }
+.experience h2, .experience h3 { margin: .6rem 0 .55rem; }
 .experience p:not(:global(.eyebrow)) { color: var(--muted); font-size: .94rem; }
 .experience .asideNote { margin-top: .7rem; border-top: 1px solid var(--line); padding-top: .65rem; }
 .warmCard { background: var(--warm); }
@@ -16,7 +17,7 @@
 .surfaceCard { background: var(--surface); }
 
 @media (max-width: 720px) {
-  .careerLayout { grid-template-columns: 1fr; }
+  .careerLayout { grid-template-columns: 1fr; grid-template-areas: "current" "timeline" "aside"; grid-template-rows: auto; row-gap: 1.8rem; }
 }
 
 @media (max-width: 480px) {
@@ -36,3 +37,6 @@
 
 .other { background: var(--warm); }
 .otherGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .85rem; margin-top: 1.25rem; }
+
+.currentStudy { grid-area: current; border-color: var(--line-strong); }
+.currentStudy h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 730; letter-spacing: -.045em; line-height: 1.15; }

@@ -2,7 +2,7 @@
 .projectCard:hover, .projectCard:focus-within { border-color: color-mix(in srgb, var(--accent) 68%, var(--line)); box-shadow: 0 .7rem 1.8rem #12223918; }
 .projectCard:hover { transform: translateY(-3px); }
 .projectCopy { display: grid; align-content: start; gap: .4rem; padding: clamp(1rem, 2.1vw, 1.6rem); }
-.projectMeta { display: flex; align-items: center; gap: .65rem; justify-content: space-between; color: var(--accent); font-size: .72rem; font-weight: 760; letter-spacing: .075em; text-transform: uppercase; }
+.projectMeta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .65rem; justify-content: space-between; color: var(--accent); font-size: .81rem; font-weight: 760; letter-spacing: .075em; text-transform: uppercase; }
 .archiveLabel { font-weight: 650; color: var(--muted); }
 .projectCopy p { margin-top: .12rem; color: var(--muted); font-size: .93rem; }
 .cardTitle { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; width: 100%; padding: 0; color: var(--ink); background: none; border: 0; line-height: inherit; font: inherit; text-align: left; text-decoration: none; }
@@ -13,12 +13,12 @@
 .compact { display: grid; grid-template-columns: minmax(6.5rem, .66fr) minmax(0, 1fr); }
 .compact [data-visual] { height: 100%; aspect-ratio: auto; border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px); }
 .compact .projectCopy { align-content: center; }
-.compact [data-visual-caption] { max-width: 100%; font-size: .61rem; }
+.compact [data-visual-caption] { max-width: calc(100% - .85rem); font-size: .75rem; }
 
 @media (max-width: 480px) {
   .compact { grid-template-columns: minmax(6.7rem,.64fr) minmax(0,1fr); }
   .compact .projectCopy { padding: .85rem; }
   .compact .projectCopy h3 { font-size: 1.19rem; }
-  .compact :global(.tags) > li { font-size: .67rem; padding-inline: .3rem; }
+  .compact :global(.tags) > li { font-size: .79rem; padding-inline: .32rem; }
   .compact [data-visual-caption] { inset-inline-start: .25rem; padding-inline: .24rem; }
 }

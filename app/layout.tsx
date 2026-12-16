@@ -33,9 +33,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a className="skip" href="#contenu">Aller au contenu</a>
         <Navigation name={profile.name} />
-        <main id="contenu" tabIndex={-1}>{children}</main>
+        <main id="contenu" tabIndex={-1}>
+          {children}
+          <PageEffects />
+        </main>
         <Footer />
-        <PageEffects />
       </body>
     </html>
   )

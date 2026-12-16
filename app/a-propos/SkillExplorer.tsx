@@ -42,25 +42,29 @@ export default function SkillExplorer({ groups, initialSkill }: {
           </fieldset>
         ))}
       </div>
-      <section className={styles.skillEvidence} id="realisations-associees" aria-label="Réalisations associées">
-        <p className="eyebrow">Applications concrètes</p>
+      <section className={styles.skillEvidence} id="realisations-associees" aria-label="Compétence sélectionnée">
+        <p className="eyebrow">{active.projects.length ? 'Applications concrètes' : 'Pratique antérieure'}</p>
         <h3 aria-live="polite">{active.label}</h3>
         <p>{active.summary}</p>
-        <ul className={styles.skillProjects} role="list">
-          {active.projects.map(({ slug, title, headline, artwork }) => (
-            <li key={slug}>
-              <Link prefetch={false} className={styles.skillProjectButton} href={`/projets/${slug}`}>
-                <span className={`${styles.projectSwatch} ${swatches[artwork] ?? ''}`} aria-hidden="true" />
-                <span><strong>{title}</strong><small>{headline}</small></span><Icon name="diagonal" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Link prefetch={false} className="text-link" href={catalogueFromSkill(active.id)}>Voir les projets associés dans le catalogue <Icon name="arrow" /></Link>
+        {active.projects.length > 0 && (
+          <>
+            <ul className={styles.skillProjects} role="list">
+              {active.projects.map(({ slug, title, headline, artwork }) => (
+                <li key={slug}>
+                  <Link prefetch={false} className={styles.skillProjectButton} href={`/projets/${slug}`}>
+                    <span className={`${styles.projectSwatch} ${swatches[artwork] ?? ''}`} aria-hidden="true" />
+                    <span><strong>{title}</strong><small>{headline}</small></span><Icon name="diagonal" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link prefetch={false} className="text-link" href={catalogueFromSkill(active.id)}>Voir les projets associés dans le catalogue <Icon name="arrow" /></Link>
+          </>
+        )}
       </section>
       <noscript>
         <ul className="prose-list">
-          {skills.map(({ id, label }) => <li key={id}><a href={catalogueFromSkill(id)}>{label} dans le catalogue</a></li>)}
+          {skills.map(({ id, label, projects }) => <li key={id}>{projects.length ? <a href={catalogueFromSkill(id)}>{label} dans le catalogue</a> : <span>{label} · pratique antérieure</span>}</li>)}
         </ul>
       </noscript>
     </>

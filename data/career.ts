@@ -15,9 +15,7 @@ export const career: CareerEntry[] = [
     period: 'Novembre 2026 – août 2027',
     organization: 'OpenClassrooms',
     role: 'Développeur Fullstack',
-    status: 'Formation en cours',
-    highlight: 'Formation Fullstack en cours',
-    description: 'Spécialisation Full JS / Front-end avancé. Certification RNCP42641 de niveau 6 en préparation. Consolidation de mes acquis et approfondissement du développement d’applications métier.',
+    description: 'Ma spécialisation actuelle porte sur le développement fullstack JavaScript et le front-end avancé, appliqués aux applications métier. Je prépare la certification RNCP42641 de niveau 6 (Bac+3/4).',
     details: [
       'JavaScript, TypeScript, React, Next.js et développement fullstack.',
       'Algorithmique, architecture applicative, API et persistance des données.',
@@ -86,6 +84,13 @@ export const career: CareerEntry[] = [
     description: 'Formation à la négociation, à la relation client et au suivi commercial.',
   },
   {
+    id: 'unige',
+    period: 'Après le bac scientifique de 2013',
+    organization: 'Université de Genève (UNIGE)',
+    role: 'Psychologie',
+    description: 'Première année du bachelor en psychologie validée. Mon cursus universitaire s’est arrêté à l’issue de cette première année.',
+  },
+  {
     id: 'bac',
     period: '2013',
     organization: 'Baccalauréat scientifique',
@@ -105,5 +110,5 @@ export const technicalMilestones = [
   { period: 'Juin–juillet 2022', title: 'Développer un thème WordPress', text: 'Adapter des gabarits et hooks à une interface éditoriale. oNews prolonge le travail d’intégration du début de formation.', projects: ['onews-wordpress'] },
   { period: 'Été 2022', title: 'Se spécialiser en Symfony', text: 'Doctrine, Twig, formulaires, migrations et autorisations. O’flix sert de fil rouge pour relier ces sujets.', projects: ['symfo-flix'] },
   { period: 'Août–novembre 2022', title: 'Construire en équipe', text: 'MyPatrimonio applique la modélisation et les règles d’accès à la gestion locative.', projects: ['mypatrimonio'] },
-  { period: 'Depuis novembre 2026', title: 'Approfondir le fullstack JS/TS', text: 'React, Next.js, algorithmique, accessibilité et persistance. Le cursus OpenClassrooms niveau 6 est en cours.', projects: ['fisheye', 'les-petits-plats', 'ohmyfood'] },
+  { period: 'Depuis novembre 2026', title: 'Approfondir le fullstack JS/TS', text: 'React, Next.js, algorithmique, accessibilité et persistance, mis en pratique dans les missions sélectionnées.', projects: ['fisheye', 'les-petits-plats', 'ohmyfood'] },
 ]

@@ -9,7 +9,7 @@ type LabNote = {
   title: string
   summary: string
   observations: string
-  perspective: string
+  perspective?: string
   image?: PortfolioImage & { caption: string }
   commands?: string
   project?: { slug: string; label: string }
@@ -17,40 +17,38 @@ type LabNote = {
 
 export const labNotes: LabNote[] = [
   {
-    slug: 'linux-environnement-developpement', artwork: 'circuit', area: 'Poste de développement', status: 'Documenté',
+    slug: 'linux-environnement-developpement', artwork: 'circuit', area: 'Poste de développement', status: 'Environnement de travail',
     title: 'Linux et environnement local',
-    summary: 'Je travaille sur un Lenovo ThinkCentre sous Linux Mint. Je m’appuie sur le terminal, Git et les manifestes des projets pour reprendre un environnement de développement.',
-    observations: 'Le relevé du poste identifie Linux Mint 21.1. Les dépôts documentent le versionnement et la gestion des dépendances. J’utilise aussi Timeshift pour des instantanés du système.',
-    perspective: 'Documenter la fréquence des instantanés et les résultats d’un essai de restauration. Une photo du poste ou un relevé de terminal sur un environnement de démonstration pourra accompagner la fiche.',
+    summary: 'Je développe sous Linux Mint sur un Lenovo ThinkCentre. Lorsque je reprends un projet, je vérifie le système, la branche Git et les dépendances avant de le lancer.',
+    observations: 'Mon relevé de poste indique Linux Mint 21.1. Je m’appuie sur les manifestes et leurs fichiers de verrouillage pour retrouver les versions des dépendances. J’utilise aussi Timeshift pour prendre des instantanés du système.',
+    perspective: 'Je souhaite consacrer un essai à la restauration d’un instantané pour mieux comprendre le périmètre de la sauvegarde.',
     commands: 'git status --short --branch\ncat /etc/os-release',
   },
   {
     slug: 'raspberry-pi-reseaux', artwork: 'network', area: 'Systèmes et réseaux', status: 'Expérimentation personnelle',
     title: 'Raspberry Pi et Tailscale',
-    summary: 'Premiers essais sur un Raspberry Pi et prise en main de Tailscale pour me familiariser avec les outils réseau.',
-    observations: 'Cette note consigne une prise en main. Le montage, le modèle, le système et le scénario réseau restent à préciser avant de pouvoir partager un résultat.',
-    perspective: 'Présenter un scénario confirmé à l’aide d’une photo du montage ou d’un schéma indiquant les rôles des appareils.',
+    summary: 'J’ai fait mes premiers essais sur un Raspberry Pi et pris en main Tailscale pour me familiariser avec les outils réseau.',
+    observations: 'Je m’intéresse aux rôles des appareils et aux conditions d’accès entre eux. La prise en main de Tailscale me donne un point de départ pour approfondir ces questions.',
+    perspective: 'J’aimerais comparer le comportement d’une connexion locale et celui d’un accès distant dans un environnement de test.',
   },
   {
     slug: 'depannage-informatique', artwork: 'recovery', area: 'Dépannage', status: 'Expérience personnelle',
     title: 'Démarrage sur une clé Linux Live',
-    summary: 'Préparation d’une clé de démarrage et essai sur un ordinateur HP pour vérifier l’accès aux données depuis l’environnement Live.',
-    observations: 'Le récit couvre le démarrage et la vérification d’accès. Les questions de sauvegarde et de chiffrement font partie du contexte de diagnostic.',
-    perspective: 'Reconstituer la procédure sur un environnement de démonstration et illustrer le menu de démarrage ou le matériel utilisé.',
+    summary: 'J’ai préparé une clé Linux Live et démarré un ordinateur HP dessus pour vérifier si les données restaient accessibles depuis cet environnement.',
+    observations: 'J’ai distingué le démarrage de l’ordinateur et l’accès aux données. Cette démarche m’aide à délimiter le problème avant d’envisager une opération sur le disque.',
   },
   {
     slug: 'auraprogress', artwork: 'dashboard', area: 'Prototype', status: 'Essais personnels',
     title: 'AuraProgress',
-    summary: 'Prototype de suivi de projets testé sous Windows. J’ai formulé les besoins, piloté le travail assisté et testé les propositions. L’IA a écrit l’intégralité du code.',
-    observations: 'Le prototype explore le suivi de progression et l’organisation des projets. L’utilisation de PowerShell et WPF reste à confirmer dans les sources.',
-    perspective: 'Documenter un besoin, un essai et une demande de correction, avec une capture sur des données de démonstration.',
+    summary: 'J’ai prototypé sous Windows un outil de suivi de projets. J’ai formulé les besoins, piloté le travail assisté et testé les propositions. L’IA a écrit l’intégralité du code.',
+    observations: 'Je me suis concentré sur la façon de représenter les projets et leur progression. Mes essais m’ont servi à confronter le comportement obtenu à l’usage que j’avais en tête.',
   },
   {
-    slug: 'ia-automatisation', artwork: 'nodes', area: 'Méthode', status: 'Documenté',
+    slug: 'ia-automatisation', artwork: 'nodes', area: 'Méthode', status: 'Pratique documentée',
     title: 'IA et vérification humaine',
-    summary: 'J’utilise ChatGPT et Codex pour analyser et documenter le code, puis je relis les propositions. Les Petits Plats fournit un exemple de comparaison des comportements pendant un refactoring.',
-    observations: 'Le README rapporte la comparaison assistée de 2 926 scénarios ancien et nouveau moteur. La comparaison a été faite à part du dépôt. Les cours ont aussi abordé la revue des dépendances, les effets de bord et les vérifications manuelles.',
-    perspective: 'Partager un exemple de revue depuis mon journal d’usage et poursuivre la veille sur l’automatisation et les modèles locaux.',
+    summary: 'J’utilise ChatGPT et Codex pour m’aider à analyser et à documenter du code. Je relis les propositions et je vérifie les changements avec les contrôles du projet.',
+    observations: 'Pour le refactoring des Petits Plats, j’ai utilisé une assistance IA pour comparer le comportement de l’ancien et du nouveau moteur sur 2 926 scénarios. J’ai utilisé cette comparaison ponctuelle pour vérifier la logique de filtrage.',
+    perspective: 'Je poursuis ma veille sur l’automatisation et les modèles locaux, en gardant la vérification des résultats dans ma démarche.',
     project: { slug: 'les-petits-plats', label: 'Lire l’étude des Petits Plats' },
   },
 ]

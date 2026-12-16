@@ -1,17 +1,19 @@
 'use client'
 
-import { useId, useRef, useState } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import type { PortfolioImage } from '@/data/profile'
 import Icon from './Icon'
 import styles from './Visual.module.css'
 
-export default function VisualZoom({ image, title, caption, illustration }: {
-  image: PortfolioImage
-  title: string
-  caption: string
-  illustration: boolean
-}) {
+type Preview = { image: PortfolioImage; caption: string; credit?: string; children?: never } | {
+  image?: never
+  caption?: never
+  credit?: never
+  children: ReactNode
+}
+
+export default function VisualZoom({ image, title, caption, credit, children }: Preview & { title: string }) {
   const id = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -26,10 +28,10 @@ export default function VisualZoom({ image, title, caption, illustration }: {
 
   return (
     <>
-      <button ref={trigger} className={`icon-button ${styles.zoom}`} type="button" aria-label={`Agrandir ${illustration ? 'l’illustration' : 'le visuel'} · ${title}`} onClick={open}>
-        <Icon name="expand" />
+      <button ref={trigger} className={image ? `icon-button ${styles.zoom}` : `button ${styles.diagramZoom}`} type="button" aria-label={`Agrandir ${image ? 'le visuel' : 'le schéma'} · ${title}`} onClick={open}>
+        {!image && 'Agrandir le schéma'} <Icon name="expand" />
       </button>
-      <dialog ref={dialog} className={styles.previewDialog} aria-labelledby={id} onClose={() => {
+      <dialog ref={dialog} className={`${styles.previewDialog}${image ? ` ${styles.imageDialog}` : ''}`} aria-labelledby={id} onClose={() => {
         setPreviewReady(false)
         trigger.current?.focus()
       }} onClick={(event) => {
@@ -41,8 +43,12 @@ export default function VisualZoom({ image, title, caption, illustration }: {
             <button type="button" ref={close} className={`icon-button ${styles.dialogClose}`} aria-label="Fermer le visuel" onClick={() => dialog.current?.close()}><Icon name="close" /></button>
           </div>
           <div className={styles.dialogContent}>
-            {previewReady && <Image {...image} alt={image.alt || caption} className={styles.art} sizes="(max-width: 850px) 90vw, 760px" />}
-            <p className={styles.dialogCaption}>{caption}</p>
+            {previewReady && (image ? (
+              <Image src={image.src} width={image.width} height={image.height} alt={image.alt || caption} className={styles.art} sizes="(max-width: 1232px) calc(100vw - 4.5rem), 1152px" />
+            ) : children)}
+            {caption && caption !== title && <p className={styles.dialogCaption}>{caption}</p>}
+            {credit && <p className={styles.dialogCaption}><small>{credit}</small></p>}
+            {image && <a className="small-link" href={image.src}>Ouvrir l’image en taille réelle <Icon name="diagonal" /></a>}
           </div>
         </div>
       </dialog>

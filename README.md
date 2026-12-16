@@ -34,7 +34,7 @@ Le catalogue synchronise les critères avec l’historique natif du navigateur. 
 
 1. Préparer les brouillons, preuves et ressources de travail dans le dossier local ignoré `mission-portfolio-tezdev/`. Ajouter une entrée à `data/projects.ts` après validation de sa diffusion.
 2. Choisir un slug unique, une catégorie et un statut. Utiliser les identifiants de `data/technologies.ts`. Un libellé de version est facultatif. Pour une technologie attribuée au collectif, préciser `scope: 'team'`.
-3. Renseigner les liens publics et les contributions vérifiables. Une capture autorisée se place dans `public/images/` avec ses dimensions, son texte alternatif, sa légende et son crédit. La première capture sert à la carte. Sans capture, le site affiche l’illustration d’origine.
+3. Renseigner les liens publics et les contributions vérifiables. Placer les WebP autorisés dans `public/images/projets/<slug>/`. Dans `data/project-captures.ts`, renseigner les dimensions, le texte alternatif, la légende et le crédit de chaque visuel. Utiliser `cardImage` pour le recadrage de la carte et `screenshots` pour les groupes d’images détaillées. La première vue du premier groupe sert de repli pour une carte sans recadrage. Sans capture, le site affiche l’illustration d’origine.
 4. Activer `featured: true` pour sélectionner le projet sur l’accueil. Relancer le build et vérifier les liens depuis le parcours ou les compétences.
 
 ## Personnaliser le site

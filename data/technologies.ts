@@ -1,6 +1,13 @@
 export const technologies = {
   'nextjs': 'Next.js',
   react: 'React',
+  vue: 'Vue.js',
+  vite: 'Vite',
+  figma: 'Figma',
+  wireframing: 'Wireframing',
+  prototypage: 'Prototypage',
+  'maquettes-haute-fidelite': 'Maquettes haute fidélité',
+  'ux-ui': 'Conception UX/UI',
   typescript: 'TypeScript',
   javascript: 'JavaScript',
   'css-modules': 'CSS Modules',
@@ -44,6 +51,7 @@ export function technologyId(value: string | null): TechnologyId | '' {
   if (key === 'linux-mint' || key.startsWith('linux-mint-')) return 'linux'
   if (key === 'api') return 'api-rest'
   if (key === 'next-js') return 'nextjs'
+  if (key === 'vue-js' || key === 'vuejs') return 'vue'
   if (key === 'node-js') return 'nodejs'
   if (key === 'scss') return 'sass'
   return ''

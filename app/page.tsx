@@ -57,7 +57,10 @@ export default function Home() {
           <Link prefetch={false} className="text-link" href="/projets">Tout le catalogue <Icon name="arrow" /></Link>
         </header>
         <div className={styles.featuredGrid} data-reveal data-reveal-group>
-          {featuredProjects.map((project, index) => <ProjectCard key={project.slug} project={project} compact={index > 0} />)}
+          {featuredProjects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} compact={index > 0}
+              sizes={index === 0 ? '(max-width: 720px) 90vw, (max-width: 1380px) 55vw, 752px' : undefined} />
+          ))}
         </div>
       </section>
       <section className={`on-night ${styles.homeLab}`}>

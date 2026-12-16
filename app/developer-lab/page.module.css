@@ -11,17 +11,16 @@
 .labFeature { display: grid; grid-column: 1/-1; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: stretch; }
 .labFeature [data-visual] { height: 100%; aspect-ratio: auto; border-radius: calc(var(--radius) - 1px) 0 0 calc(var(--radius) - 1px); border-bottom: 0; border-right: 1px solid var(--line); }
 .labCopy { padding: clamp(1rem,2.8vw,1.75rem); }
-.labMeta { margin-bottom: .57rem; color: var(--accent); font-size: .76rem; font-weight: 670; }
+.labMeta { margin-bottom: .57rem; color: var(--accent); font-size: .85rem; font-weight: 670; }
 .labMeta span { margin-inline: .2rem; }
 .labCopy h2 { font-size: clamp(1.55rem,3vw,2.6rem); }
 .labCopy h2 + p { margin-top: .6rem; color: var(--muted); }
 .commandBlock { margin-top: .85rem; padding: .8rem 1rem; border: 1px solid #55728b; border-radius: .6rem; color: #b8ece9; background: #0e1e30; }
-.commandBlock p { margin-bottom: .35rem; font-size: .76rem; font-weight: 670; }
+.commandBlock p { margin-bottom: .35rem; font-size: .85rem; font-weight: 670; }
 .commandBlock pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: .83rem; }
 .labCopy details { margin-top: .72rem; color: var(--muted); }
 .labCopy summary { min-height: 2.75rem; width: fit-content; padding: .45rem .1rem; color: var(--accent); font-weight: 670; cursor: pointer; }
 .labCopy details p + p { margin-top: .55rem; }
-.labNeed strong { color: #f5f8fc; }
 
 @media (max-width: 720px) {
   .labHeroGrid { grid-template-columns: 1fr; }

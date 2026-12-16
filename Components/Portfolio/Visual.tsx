@@ -8,19 +8,35 @@ export function ArtworkImage({ artwork }: { artwork: Artwork }) {
   return <Image className={styles.art} src={`/images/illustrations/${artwork}.svg`} alt="" width={640} height={350} unoptimized />
 }
 
-export default function Visual({ artwork, image, title, caption = 'Illustration originale' }: {
+export default function Visual({
+  artwork,
+  image,
+  title,
+  caption = 'Illustration originale',
+  credit,
+  detail = false,
+  zoomable = true,
+  sizes = '(max-width: 720px) 90vw, 600px',
+}: {
   artwork: Artwork
   image?: PortfolioImage
   title: string
   caption?: string
+  credit?: string
+  detail?: boolean
+  zoomable?: boolean
+  sizes?: string
 }) {
-  const visual = image ?? { src: `/images/illustrations/${artwork}.svg` as const, width: 640, height: 350, alt: '' }
+  const { src, width, height, alt } = image ?? { src: `/images/illustrations/${artwork}.svg`, width: 640, height: 350, alt: '' }
 
   return (
-    <figure className={styles.visual} data-visual>
-      <Image {...visual} alt={visual.alt} className={styles.art} sizes="(max-width: 720px) 90vw, 600px" />
-      <VisualZoom image={visual} title={title} caption={caption} illustration={!image} />
-      <figcaption className={styles.visualCaption} data-visual-caption>{caption}</figcaption>
+    <figure className={`${styles.visual}${image && detail ? ` ${styles.detail}` : ''}`} data-visual data-capture={image ? '' : undefined}>
+      <Image src={src} width={width} height={height} alt={alt} className={styles.art} sizes={sizes} />
+      {image && zoomable && <VisualZoom image={image} title={title} caption={caption} credit={credit} />}
+      <figcaption className={styles.visualCaption} data-visual-caption>
+        {caption}
+        {credit && <small className={styles.visualCredit}>{credit}</small>}
+      </figcaption>
     </figure>
   )
 }
